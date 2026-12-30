@@ -243,6 +243,15 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void avvisoAuto(String soglia) {
+            try {
+                GpsService.sogliaAuto = Double.parseDouble(soglia);
+            } catch (NumberFormatException e) {
+                GpsService.sogliaAuto = 0;
+            }
+        }
+
+        @JavascriptInterface
         public void gpsFerma() {
             stopService(new Intent(MainActivity.this, GpsService.class));
             GpsService.svuota(MainActivity.this);

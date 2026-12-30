@@ -1,10 +1,31 @@
 # LolloGpx
 
-Versione: **0.1.1**
+Versione: **0.1.6**
 
 by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
+
+## Novità 0.1.6
+
+- **Sei in macchina?** Se la registrazione resta accesa e per un minuto si va troppo forte (oltre 14 km/h a piedi, 25 di corsa, 54 in MTB; spento con gli sci), l'app lo chiede: fermare e salvare fino a quel punto, togliere solo il tratto in auto, oppure continuare. Non cancella niente da sola. L'avviso suona (tre bip) e nell'APK arriva anche una notifica con suono a schermo spento; con il telefono in silenzioso non si sente. Si spegne nel pannello Registra. Può scattare anche su treno o funivia.
+
+## Novità 0.1.5
+
+- **Carte storiche**: aggiunta l'edizione IGM 1922-1934 (Città metropolitana di Torino, CC BY 4.0), tra quella del 1880-1882 e quella del 1955-1969. Stessi limiti: solo con la rete e solo in provincia di Torino.
+
+## Novità 0.1.4
+
+- **Carte storiche** nel pannello dei livelli: IGM 1880-1882 e IGM 1955-1969 (Città metropolitana di Torino, CC BY 4.0), con trasparenza regolabile, per ritrovare mulattiere e vecchi sentieri. Solo con la rete e solo in provincia di Torino. Non si scaricano per l'uso senza rete; il calcolo del percorso non le segue.
+
+## Novità 0.1.3
+
+- **Disegno assistito** (col dito o a due tocchi) ora calcola con **BRouter** come la pianificazione a punti, con la stessa scelta ⚡ Più corto / 🥾 Sentieri (si cambia in «Pianifica a punti»). Riserva: il servizio di prima.
+
+## Novità 0.1.2
+
+- **Pianifica a punti: percorso più corto.** Il servizio usato prima (routed-foot) poteva allungare molto (Sant'Ambrogio–Sacra di San Michele: 10 km invece di 2,8). Ora si usa **BRouter** (brouter.de), con la scelta **⚡ Più corto** / **🥾 Sentieri**; quote comprese. Se non risponde, si usa il servizio di prima e l'app lo dice. Per brouter.de non sono state trovate condizioni d'uso pubblicate né garanzie di disponibilità.
+- Lo strumento di disegno assistito con il dito non è cambiato.
 
 ## Novità 0.1.1
 

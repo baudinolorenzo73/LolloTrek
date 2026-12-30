@@ -34,6 +34,13 @@ public class GpsService extends Service implements LocationListener {
     private PowerManager.WakeLock sveglia;
     private int punti;
 
+    // Avviso «sei in macchina?»: la pagina dice la velocità limite in m/s (0 = spento).
+    static volatile double sogliaAuto = 0;
+    private static final String CANALE_AUTO = "auto";
+    private static final int NOTIFICA_AUTO = 2;
+    private final java.util.ArrayDeque<Location> recenti = new java.util.ArrayDeque<>();
+    private long ultimoAvviso, ultimoVeloce;
+
     static File file(android.content.Context c) {
         return new File(c.getFilesDir(), "posizioni.jsonl");
     }
@@ -147,7 +154,51 @@ public class GpsService extends Service implements LocationListener {
                 return;
             }
         }
+        controllaAuto(l);
         if (++punti % 10 == 1) getSystemService(NotificationManager.class).notify(NOTIFICA, notifica());
+    }
+
+    /** Se per un minuto si va più forte del limite, avvisa anche a schermo spento. */
+    private void controllaAuto(Location l) {
+        double soglia = sogliaAuto;
+        if (soglia <= 0 || !l.hasAccuracy() || l.getAccuracy() > 50) return;
+        recenti.addLast(l);
+        while (recenti.size() > 1 && l.getTime() - recenti.peekFirst().getTime() > 90000) recenti.removeFirst();
+        Location primo = recenti.peekFirst();
+        double secondi = (l.getTime() - primo.getTime()) / 1000.0;
+        if (secondi < 60) return;
+        double metri = primo.distanceTo(l);
+        if (metri < 200 || metri / secondi < soglia) return;
+        // Veloce per almeno tre quarti del minuto: un breve tratto di corsa non basta.
+        Location prec = null;
+        double veloci = 0;
+        for (Location p : recenti) {
+            if (prec != null) {
+                double dt = (p.getTime() - prec.getTime()) / 1000.0;
+                if (dt > 0 && prec.distanceTo(p) / dt >= soglia) veloci += dt;
+            }
+            prec = p;
+        }
+        if (veloci < secondi * 0.75) return;
+        // Un solo avviso per viaggio: si riparte dopo cinque minuti più lenti.
+        boolean nuovo = l.getTime() - ultimoVeloce > 300000;
+        ultimoVeloce = l.getTime();
+        if (!nuovo || l.getTime() - ultimoAvviso < 600000) return;
+        ultimoAvviso = l.getTime();
+        NotificationManager nm = getSystemService(NotificationManager.class);
+        NotificationChannel c = new NotificationChannel(CANALE_AUTO, "Sei in macchina?", NotificationManager.IMPORTANCE_HIGH);
+        c.enableVibration(true);
+        nm.createNotificationChannel(c);
+        PendingIntent apri = PendingIntent.getActivity(this, 0,
+                new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                PendingIntent.FLAG_IMMUTABLE);
+        nm.notify(NOTIFICA_AUTO, new Notification.Builder(this, CANALE_AUTO)
+                .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+                .setContentTitle("Sei in macchina?")
+                .setContentText("La registrazione è ancora accesa: apri LolloTrek")
+                .setContentIntent(apri)
+                .setAutoCancel(true)
+                .build());
     }
 
     // Richiesti dalle versioni di Android precedenti alla 11.
@@ -157,6 +208,7 @@ public class GpsService extends Service implements LocationListener {
 
     @Override
     public void onDestroy() {
+        getSystemService(NotificationManager.class).cancel(NOTIFICA_AUTO);
         if (posizioni != null) posizioni.removeUpdates(this);
         if (sveglia != null && sveglia.isHeld()) sveglia.release();
         super.onDestroy();
