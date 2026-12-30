@@ -11,9 +11,11 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Bundle;
+import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
+import android.os.SystemClock;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -40,6 +42,42 @@ public class GpsService extends Service implements LocationListener {
     private static final int NOTIFICA_AUTO = 2;
     private final java.util.ArrayDeque<Location> recenti = new java.util.ArrayDeque<>();
     private long ultimoAvviso, ultimoVeloce;
+
+    // Avviso «segnale perso», anche a schermo spento.
+    static volatile boolean avvisaSegnale = true;
+    static volatile long ultimoSegnale = 0;          // ultima posizione (o avvio del servizio)
+    private static final String CANALE_SEGNALE = "segnale";
+    private static final int NOTIFICA_SEGNALE = 3;
+    private boolean maiVisto = true, segnalePerso;
+    private final Handler orologio = new Handler(Looper.getMainLooper());
+    private final Runnable controllaSegnale = new Runnable() {
+        @Override
+        public void run() {
+            long muto = (SystemClock.elapsedRealtime() - ultimoSegnale) / 1000;
+            if (avvisaSegnale && !segnalePerso && muto > (maiVisto ? 120 : 60)) {
+                segnalePerso = true;
+                avvisaPerso();
+            }
+            orologio.postDelayed(this, 10000);
+        }
+    };
+
+    private void avvisaPerso() {
+        NotificationManager nm = getSystemService(NotificationManager.class);
+        NotificationChannel c = new NotificationChannel(CANALE_SEGNALE, "Segnale GPS perso", NotificationManager.IMPORTANCE_HIGH);
+        c.enableVibration(true);
+        nm.createNotificationChannel(c);
+        PendingIntent apri = PendingIntent.getActivity(this, 0,
+                new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                PendingIntent.FLAG_IMMUTABLE);
+        nm.notify(NOTIFICA_SEGNALE, new Notification.Builder(this, CANALE_SEGNALE)
+                .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+                .setContentTitle("Segnale GPS perso")
+                .setContentText("La traccia non sta crescendo: apri LolloTrek")
+                .setContentIntent(apri)
+                .setAutoCancel(true)
+                .build());
+    }
 
     static File file(android.content.Context c) {
         return new File(c.getFilesDir(), "posizioni.jsonl");
@@ -118,6 +156,8 @@ public class GpsService extends Service implements LocationListener {
                 posizioni.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, this, Looper.getMainLooper());
                 sveglia = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "LolloGpx:gps");
                 sveglia.acquire(24 * 60 * 60 * 1000L);
+                ultimoSegnale = SystemClock.elapsedRealtime();
+                orologio.postDelayed(controllaSegnale, 10000);
             }
         } catch (SecurityException | IllegalArgumentException e) {
             stopSelf();
@@ -153,6 +193,12 @@ public class GpsService extends Service implements LocationListener {
             } catch (IOException ignored) {
                 return;
             }
+        }
+        ultimoSegnale = SystemClock.elapsedRealtime();
+        maiVisto = false;
+        if (segnalePerso) {
+            segnalePerso = false;
+            getSystemService(NotificationManager.class).cancel(NOTIFICA_SEGNALE);
         }
         controllaAuto(l);
         if (++punti % 10 == 1) getSystemService(NotificationManager.class).notify(NOTIFICA, notifica());
@@ -208,6 +254,9 @@ public class GpsService extends Service implements LocationListener {
 
     @Override
     public void onDestroy() {
+        orologio.removeCallbacks(controllaSegnale);
+        ultimoSegnale = 0;
+        getSystemService(NotificationManager.class).cancel(NOTIFICA_SEGNALE);
         getSystemService(NotificationManager.class).cancel(NOTIFICA_AUTO);
         if (posizioni != null) posizioni.removeUpdates(this);
         if (sveglia != null && sveglia.isHeld()) sveglia.release();

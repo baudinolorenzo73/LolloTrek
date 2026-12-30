@@ -1,10 +1,18 @@
 # LolloGpx
 
-Versione: **0.1.6**
+Versione: **0.1.7**
 
 by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
+
+## Novità 0.1.7
+
+- **Prima di partire** (APK): avvisa se la posizione è spenta, se è acceso il risparmio energetico, se il telefono può chiudere l'app o se l'ora automatica è spenta.
+- **Segnale GPS perso**: bip dopo un minuto senza posizione (due minuti se non è mai arrivata); nell'APK anche notifica a schermo spento. Si spegne nel pannello Registra.
+- **Controllo GPS** (APK, in Registra e nel Menu): satelliti visti e usati, forza del segnale, precisione e giudizio. Regole prese da LolloGPS.
+- **Aggiorna dati A-GPS** (APK, serve la rete): chiede ad Android i dati di assistenza. Non cancella niente e non si sa quando il telefono ha finito.
+- Corretto: nell'APK il tasto Indietro ora chiude anche SOS, legenda, pianificazione e le altre schermate.
 
 ## Novità 0.1.6
 

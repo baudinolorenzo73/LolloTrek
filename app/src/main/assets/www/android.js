@@ -153,7 +153,9 @@
   };
 
   /* ---------- tasto Indietro ---------- */
+  const delSito = window.indietroAndroid;
   window.indietroAndroid = function () {
+    if (delSito && delSito()) return true;
     const livelli = $('livelli45');
     if (livelli && livelli.classList.contains('on')) { livelli.classList.remove('on'); return true; }
     const piano = $('pianifica46');

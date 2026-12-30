@@ -1,5 +1,5 @@
-const VERSIONE='0.1.6';
-const CACHE='lollotrek-0.1.6';
+const VERSIONE='0.1.7';
+const CACHE='lollotrek-0.1.7';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./maskable-512.png','./logo-lollo.webp','./versione.js','./versione.json','./vendor/leaflet.css','./vendor/leaflet.js','./vendor/jszip.min.js','./vendor/images/marker-icon.png','./vendor/images/marker-icon-2x.png','./vendor/images/marker-shadow.png','./vendor/images/layers.png','./vendor/images/layers-2x.png','./sentieri-vda-2026-11-17.json'];
 const CORE_URLS=new Set(CORE.map(u=>new URL(u,self.location).href));
 const HOME=new URL('./',self.location).href;
