@@ -450,11 +450,36 @@ public class MainActivity extends Activity {
             });
         }
 
+        private String tipoSalvato;
+        private android.net.Uri ultimoSalvato;
+
+        /** Apre «Condividi» con l'ultimo file salvato (volantino o mappa). */
+        @JavascriptInterface
+        public void condividiUltimo() {
+            final android.net.Uri uri = ultimoSalvato;
+            final String tipo = tipoSalvato;
+            if (uri == null) return;
+            runOnUiThread(() -> {
+                Intent invia = new Intent(Intent.ACTION_SEND).setType(tipo)
+                        .putExtra(Intent.EXTRA_STREAM, uri)
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                invia.setClipData(android.content.ClipData.newRawUri("file", uri));
+                try {
+                    startActivity(Intent.createChooser(invia, "Condividi"));
+                } catch (Exception e) {
+                    avvisa("Condivisione non riuscita");
+                }
+            });
+        }
+
         @JavascriptInterface
         public boolean fileInizia(String nome) {
+            ultimoSalvato = null;
             ContentValues v = new ContentValues();
             v.put(MediaStore.MediaColumns.DISPLAY_NAME, nome.replaceAll("[\\\\/:*?\"<>|]", "_"));
-            v.put(MediaStore.MediaColumns.MIME_TYPE, "application/octet-stream");
+            String tipo = nome.endsWith(".png") ? "image/png" : nome.endsWith(".pdf") ? "application/pdf" : "application/octet-stream";
+            v.put(MediaStore.MediaColumns.MIME_TYPE, tipo);
+            tipoSalvato = tipo;
             v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/LolloGpx");
             ContentResolver r = getContentResolver();
             try {
@@ -483,7 +508,10 @@ public class MainActivity extends Activity {
             try {
                 if (uscita != null) uscita.close();
                 if (!riuscito && fileInScrittura != null) getContentResolver().delete(fileInScrittura, null, null);
-                else if (riuscito) avvisa("Salvato in Download/LolloGpx");
+                else if (riuscito) {
+                    ultimoSalvato = fileInScrittura;
+                    avvisa("Salvato in Download/LolloGpx");
+                }
             } catch (IOException e) {
                 avvisa("Salvataggio non riuscito");
             }

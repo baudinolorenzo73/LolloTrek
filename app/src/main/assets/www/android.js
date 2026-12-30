@@ -152,6 +152,10 @@
     queue = queue.then(() => saveFile(blob, name));
   };
 
+  window.condividiFile66 = function (blob, name) {
+    queue = queue.then(() => saveFile(blob, name)).then(() => APP.condividiUltimo());
+  };
+
   /* ---------- tasto Indietro ---------- */
   const delSito = window.indietroAndroid;
   window.indietroAndroid = function () {

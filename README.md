@@ -1,10 +1,21 @@
 # LolloGpx
 
-Versione: **0.1.7**
+Versione: **0.2.1**
 
 by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
+
+## Novità 0.2.1
+
+- **Volantino e mappa** (Menu → Strumenti): volantino A4, immagine per WhatsApp e social, mappa per i partecipanti. Scelta della carta con le miniature, anteprima, poi immagine, PDF o Condividi. Serve la rete per le carte.
+- Ci sono solo carte che permettono la copia citando la fonte (la fonte è scritta sul foglio). Le foto satellitari Esri sono escluse.
+
+## Novità 0.2.0
+
+- **Nuova disposizione**: in basso Mappa, Tracce, Pianifica, Menu e il tasto tondo per registrare; a destra SOS, bussola, posizione e zoom; in alto a sinistra «Carta» (scelta della carta e livelli).
+- **Menu** con gli strumenti spiegati in una riga e il resto in gruppi che si aprono. Nessuna funzione tolta.
+- **Scheda del posto**: tieni premuto sulla mappa (strumento Mano). Nome se è un punto di interesse caricato, quota (serve la rete), distanza e direzione da te, alba e tramonto, le tue tracce che passano lì, «Pianifica fin qui».
 
 ## Novità 0.1.7
 
