@@ -1,0 +1,30 @@
+LOLLOTREK 0.1.1 - by Lollo (R)2026
+
+Un solo ZIP: e' il sito (PWA) e anche il progetto dell'app Android.
+
+PRIMA VOLTA, REPOSITORY VUOTO
+Su GitHub apri https://github.com/baudinolorenzo73/LolloTrek ,
+"creating a new file", chiamalo README.md, scrivi una riga, conferma.
+
+PUBBLICARE CON PUBBLICA
+1. Impostazioni, Workflow GitHub, "Includi le modifiche".
+2. Scegli il repository LolloTrek.
+3. Carica questo ZIP nel normale "Pubblica su GitHub"
+   (NON in "APK da Java Android"). Analizza, poi Pubblica.
+4. Se il sito non si apre, attiva Pages (Settings, Pages, ramo main).
+5. L'APK compare dopo alcuni minuti qui:
+   https://github.com/baudinolorenzo73/LolloTrek/releases/latest
+
+INSTALLARE
+LolloTrek ha un identificativo nuovo: si installa ACCANTO alla vecchia
+app, senza toglierla. Ha la libreria vuota: per riempirla usa
+"Ripristina" con la copia di sicurezza fatta dalla vecchia app.
+Carte .lollocarta e zone senza rete vanno ricaricate.
+Consenti posizione PRECISA e notifiche; accetta di non limitare la
+batteria. Non registrare con le due app insieme.
+La firma e' nuova: non cancellare la cartella firma dal repository,
+altrimenti gli aggiornamenti non si installano sopra.
+
+DIFFERENZA
+- PWA: a schermo spento la registrazione ha buchi.
+- APK: registra anche a schermo spento.
