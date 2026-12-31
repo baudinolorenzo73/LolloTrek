@@ -1,4 +1,4 @@
-LOLLOTREK 0.2.1 - by Lollo (R)2026
+LOLLOTREK 0.2.5 - by Lollo (R)2026
 
 Un solo ZIP: e' il sito (PWA) e anche il progetto dell'app Android.
 

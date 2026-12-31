@@ -278,7 +278,7 @@ body.heading27 #headCredit27{display:block;right:0;bottom:0;z-index:900;backgrou
 <body>
 <div id="map"></div>
 <div id="top" class="glass">
-  <div class="title">LolloTrek <small>0.2.1</small></div>
+  <div class="title">LolloTrek <small>0.2.5</small></div>
   <div class="name" id="trackName">Nessuna traccia</div>
   <div class="stats" id="stats"></div>
   <button class="btn" id="libBtn">Libreria</button>
@@ -308,7 +308,7 @@ body.heading27 #headCredit27{display:block;right:0;bottom:0;z-index:900;backgrou
 </div>
 
 
-<div id="hudTitle">LolloTrek 0.2.1</div>
+<div id="hudTitle">LolloTrek 0.2.5</div>
 <div id="rightStack">
  <button class="stackCard" id="stackMap"><span class="stackIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span><b>Mappa</b><small id="stackMapSub">Topografica</small></span></button>
  <button class="stackCard pro" id="stackPro"><span class="stackIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.7 4.8L17.5 10.5l-4.8 1.7L11 17l-1.7-4.8L4.5 10.5l4.8-1.7z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><span><b>Pro</b><small>Cosa manca</small></span></button>
@@ -561,7 +561,7 @@ body.heading27 #headCredit27{display:block;right:0;bottom:0;z-index:900;backgrou
   <h2>PWA e pubblicazione</h2>
   <div id="pwaStatus" class="card"></div>
   <div class="row"><button class="btn" id="installBtn2">Installa app</button><button class="btn" id="clearCacheBtn">Pulisci cache app</button></div><div class="row" style="margin-top:6px"><button class="btn" id="downloadPwaZipBtn"><span class="btnIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg></span>Scarica ZIP PWA</button></div>
-  <div class="card"><b>Versione</b><br>0.2.1 · by Lollo ®2026<br><small class="mut">Pubblicabile con Pubblica su baudinolorenzo73/LolloTrek. Dopo la prima apertura online, app e libreria restano usabili offline.</small></div>
+  <div class="card"><b>Versione</b><br>0.2.5 · by Lollo ®2026<br><small class="mut">Pubblicabile con Pubblica su baudinolorenzo73/LolloTrek. Dopo la prima apertura online, app e libreria restano usabili offline.</small></div>
  </section>
 </aside>
 
@@ -758,7 +758,7 @@ function renderLibrary(){const q=$('search').value.toLowerCase(),fv=$('filterVal
  $('libBtn').innerHTML='Libreria'+(checkedTracks.size?' <span class="badge">'+checkedTracks.size+'</span>':'');}
 $('search').oninput=renderLibrary;$('filterValley').onchange=renderLibrary;
 function gpxXml(t){const segXml=t.segments.map(seg=>'<trkseg>'+seg.map(p=>'<trkpt lat="'+p[0]+'" lon="'+p[1]+'">'+(p[2]?'<ele>'+p[2]+'</ele>':'')+'</trkpt>').join('')+'</trkseg>').join('');
- return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloTrek 0.2.1" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(t.name)+'</name></metadata><trk><name>'+esc(t.name)+'</name>'+segXml+'</trk></gpx>'}
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloTrek 0.2.5" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(t.name)+'</name></metadata><trk><name>'+esc(t.name)+'</name>'+segXml+'</trk></gpx>'}
 function fileName(t){return (t.name.normalize('NFC').replace(/[^\p{L}\p{M}\p{N}_\- ]+/gu,'').trim().replace(/\s+/g,'-')||'traccia')+'.gpx'}
 async function exportZip(list,label){if(!list.length){toast('Nessuna traccia da esportare');return}const zip=new JSZip();list.forEach(t=>zip.file(fileName(t),gpxXml(t)));
  const blob=await zip.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LolloTrek-'+label+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(list.length+' GPX esportati in ZIP, senza data e ora')}
@@ -840,7 +840,7 @@ load();tracks.forEach(guessMeta);render();fit(sel());refreshToolUi();
   const blob=await zip.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LolloTrek-PWA-alpha.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('ZIP PWA scaricato')}
   catch(e){toast('Download ZIP non riuscito da qui')}};
  function updateHud(){const t=sel(),st=stats(t),c=map.getCenter();
-  $('hudTitle').textContent='LolloTrek 0.2.1'+(t?' · '+t.name:'');
+  $('hudTitle').textContent='LolloTrek 0.2.5'+(t?' · '+t.name:'');
   $('hudStats').textContent=t?((st.d/1000).toFixed(2).replace('.',',')+' km · D+ '+Math.round(st.up)+' m'):'Nessuna traccia';
   $('hudCoords').textContent='◎ '+c.lat.toFixed(5)+', '+c.lng.toFixed(5)+' · z'+map.getZoom();
   $('hudCount').textContent=tracks.filter(t=>!t.deleted).length;
@@ -1017,13 +1017,13 @@ gpxXml=function(t,mode){mode=mode||($('exportMode')?$('exportMode').value:'clean
  const meta=t.metadata||{};let metadata='<metadata><name>'+esc(t.name)+'</name>';if(mode==='complete'){if(meta.desc)metadata+='<desc>'+esc(meta.desc)+'</desc>';if(meta.author)metadata+='<author><name>'+esc(meta.author)+'</name></author>';if(meta.time)metadata+='<time>'+esc(meta.time)+'</time>';if(meta.keywords)metadata+='<keywords>'+esc(meta.keywords)+'</keywords>';if(meta.link)metadata+='<link href="'+esc(meta.link)+'"></link>'}metadata+='</metadata>';
  let wpts='';if(mode==='complete')wpts=(t.waypoints||[]).map(w=>{let inner='';if(w.ele!==null&&w.ele!==undefined)inner+='<ele>'+w.ele+'</ele>';if(w.time)inner+='<time>'+esc(w.time)+'</time>';inner+='<name>'+esc(w.name||'Waypoint')+'</name>';if(w.desc)inner+='<desc>'+esc(w.desc)+'</desc>';if(w.foto)inner+='<link href="foto/'+w.foto+'.jpg"><text>Foto</text></link>';if(w.sym)inner+='<sym>'+esc(w.sym)+'</sym>';if(w.type)inner+='<type>'+esc(w.type)+'</type>';return '<wpt lat="'+w.lat+'" lon="'+w.lon+'">'+inner+'</wpt>'}).join('');
  let body='';if(t.kind==='rte'){body='<rte><name>'+esc(t.name)+'</name>'+(mode==='complete'&&t.desc?'<desc>'+esc(t.desc)+'</desc>':'')+(mode==='complete'&&t.type?'<type>'+esc(t.type)+'</type>':'')+t.segments.flat().map(p=>pointXml17(p,mode,'rtept')).join('')+'</rte>'}else{body='<trk><name>'+esc(t.name)+'</name>'+(mode==='complete'&&t.desc?'<desc>'+esc(t.desc)+'</desc>':'')+(mode==='complete'&&t.type?'<type>'+esc(t.type)+'</type>':'')+t.segments.map(seg=>'<trkseg>'+seg.map(p=>pointXml17(p,mode,'trkpt')).join('')+'</trkseg>').join('')+'</trk>'}
- return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloTrek 0.2.1" xmlns="http://www.topografix.com/GPX/1/1">'+metadata+wpts+body+'</gpx>'};
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloTrek 0.2.5" xmlns="http://www.topografix.com/GPX/1/1">'+metadata+wpts+body+'</gpx>'};
 function downloadBlob17(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 exportTrack=function(t){if(!t)return;const mode=$('exportMode')?$('exportMode').value:'clean';const originalUsed=mode==='original'&&t.originalText&&!isModified17(t)&&!privacyActive18();downloadBlob17(new Blob([gpxXml(t,mode)],{type:'application/gpx+xml'}),fileName(t));toast(originalUsed?'GPX originale esportato':mode==='complete'||mode==='original'?'GPX completo ricostruito esportato':'GPX pulito esportato: niente data, ora, autore e waypoint')};
 async function exportZip17(list,label){list=list.filter(t=>!t.deleted);if(!list.length){toast('Nessuna traccia da esportare');return}const zip=new JSZip();const used=new Set();list.forEach(t=>{let name=fileName(t),base=name.replace(/\.gpx$/i,''),k=2;while(used.has(name.toLowerCase())){name=base+'-'+k+'.gpx';k++}used.add(name.toLowerCase());zip.file(name,gpxXml(t))});const blob=await zip.generateAsync({type:'blob'});downloadBlob17(blob,'LolloTrek-'+label+'.zip');toast(list.length+' GPX esportati in ZIP')}
 $('exportSelZipBtn').onclick=()=>exportZip17(tracks.filter(t=>checkedTracks.has(t.id)),'scelti');
 $('exportAllZipBtn').onclick=()=>exportZip17(activeTracks17(),'tutti');
-function backupJson17(){const data={app:'LolloGpx',version:'0.2.1',exportedAt:new Date().toISOString(),tracks:tracks,savedSegments:savedSegments17,mapSettings:mapSettings17};downloadBlob17(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'LolloTrek-backup-alpha20.json');toast('Backup completo scaricato, Cestino incluso')}
+function backupJson17(){const data={app:'LolloGpx',version:'0.2.5',exportedAt:new Date().toISOString(),tracks:tracks,savedSegments:savedSegments17,mapSettings:mapSettings17};downloadBlob17(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'LolloTrek-backup-alpha20.json');toast('Backup completo scaricato, Cestino incluso')}
 async function restoreJson17(file){try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.tracks))throw new Error('backup non riconosciuto');const replace=confirm('Backup con '+data.tracks.length+' tracce.\nOK: sostituisci la libreria attuale.\nAnnulla: unisci alla libreria attuale.');pushHistory('Ripristino del backup');if(replace){tracks=data.tracks.map(ensureTrack17);savedSegments17=data.savedSegments||[]}else{const ids=new Set(tracks.map(t=>t.id));data.tracks.map(ensureTrack17).forEach(t=>{if(ids.has(t.id))t.id='t'+Date.now()+Math.random().toString(16).slice(2);tracks.push(t)});savedSegments17=savedSegments17.concat(data.savedSegments||[])}if(data.mapSettings)Object.assign(mapSettings17,data.mapSettings);selectedId=(activeTracks17()[0]||tracks[0]||{}).id||null;applyMapSettings17();render();fit(sel());toast('Backup ripristinato')}catch(e){toast('Ripristino non riuscito: '+e.message)}}
 // Livelli mappa a quattro piani
 function ensurePanes17(){[['basePane',200],['reliefPane',210],['overlayPane',220],['trackPane',450],['lassoPane',460]].forEach(([name,z])=>{if(!map.getPane(name))map.createPane(name);map.getPane(name).style.zIndex=z});map.getPane('reliefPane').style.mixBlendMode=mapSettings17.reliefBlend;map.getPane('reliefPane').style.filter='contrast('+(0.65+mapSettings17.reliefIntensity/100)+')'}
@@ -1259,10 +1259,10 @@ $('twinsBtn').onclick=()=>{const list=activeTracks17(),out=[];for(let i=0;i<list
 $('downloadPwaZipBtn').onclick=async()=>{try{const zip=new JSZip();zip.file('.nojekyll','');const files=['index.html','manifest.webmanifest','sw.js','versione.js','versione.json','README.md','icon-192.png','icon-512.png','maskable-512.png','logo-lollo.webp','vendor/leaflet.js','vendor/leaflet.css','vendor/jszip.min.js','vendor/images/marker-icon.png','vendor/images/marker-icon-2x.png','vendor/images/marker-shadow.png','vendor/images/layers.png','vendor/images/layers-2x.png','sentieri-vda-2026-11-17.json'];for(const f of files){const r=await fetch(f);if(r.ok)zip.file(f,await r.blob())}downloadBlob17(await zip.generateAsync({type:'blob'}),'LolloTrek-PWA-alpha28.zip');toast('ZIP PWA alpha.28 scaricato, .nojekyll incluso')}catch(e){toast('Download ZIP non riuscito da qui')}};
 // Avvio alpha.20c
 tracks.forEach(ensureTrack17);applyMapSettings17();render();renderHistory17();renderSegments17();renderWaypoints17();renderTimes17();renderMeasure17();renderStats17(true);
-setInterval(()=>{const t=sel();$('hudTitle').textContent='LolloTrek 0.2.1'+(t?' · '+t.name:'');$('hudCount').textContent=activeTracks17().length;const names={hand:'Mano',ab:selAB.length===1?'Seleziona B':'Seleziona A',eraser:'Gomma',pencil:'Matita libera',assisted:'Matita assistita',lasso:'Lazo'};$('hudStatus').textContent=names[tool]||'Mano'},700);
+setInterval(()=>{const t=sel();$('hudTitle').textContent='LolloTrek 0.2.5'+(t?' · '+t.name:'');$('hudCount').textContent=activeTracks17().length;const names={hand:'Mano',ab:selAB.length===1?'Seleziona B':'Seleziona A',eraser:'Gomma',pencil:'Matita libera',assisted:'Matita assistita',lasso:'Lazo'};$('hudStatus').textContent=names[tool]||'Mano'},700);
 (async()=>{try{const state=await idbGet17('state');if(state&&Array.isArray(state.tracks)){tracks=state.tracks.map(ensureTrack17);selectedId=state.selectedId&&tracks.some(t=>t.id===state.selectedId&&!t.deleted)?state.selectedId:((activeTracks17()[0]||tracks[0]||{}).id||null);savedSegments17=state.savedSegments||savedSegments17;if(state.mapSettings)Object.assign(mapSettings17,state.mapSettings);toast('Libreria caricata da IndexedDB')}else{toast('Libreria migrata in IndexedDB')}}catch(e){idbBlocked21='indexedDB' in window;alert('Non riesco a leggere la libreria principale e quindi non la sovrascrivo.\n\nChiudi e riapri LolloTrek. Le modifiche fatte ora potrebbero andare perse.')}idbLoaded17=true;tracks.forEach(guessMeta);applyMapSettings17();render();renderSegments17();fit(sel());save();updatePwaStatus();
  const tab=new URLSearchParams(location.search).get('tab');if(['libreria','modifica','mappe','online','pro','gemelle','pwa'].includes(tab))openPanel(tab)})();
-window.LolloGpx17={version:'0.2.1',parseGPXAll17:parseGPXAll17,gpxXml:gpxXml,analyzeTrack17:analyzeTrack17,pointInPolygon17:pointInPolygon17,getTracks:()=>tracks};
+window.LolloGpx17={version:'0.2.5',parseGPXAll17:parseGPXAll17,gpxXml:gpxXml,analyzeTrack17:analyzeTrack17,pointInPolygon17:pointInPolygon17,getTracks:()=>tracks};
 
 
 // --- alpha.20c: collezioni, raccolte, filtri, export, privacy ---
@@ -1349,7 +1349,7 @@ async function persist21(){try{if(navigator.storage&&navigator.storage.persist)p
 addEventListener('appinstalled',persist21);
 setTimeout(persist21,1500);
 var fotoBackup44;
-backupJson17=function(){const data={foto:fotoBackup44,app:'LolloGpx',version:'0.2.1',exportedAt:new Date().toISOString(),tracks:tracks,savedSegments:savedSegments17,mapSettings:mapSettings17,alpha18:extras18,alpha19:extras19,recordSettings:REC20.settings};const d=new Date(),p=n=>String(n).padStart(2,'0');downloadBlob17(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'LolloTrek-backup-'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'.json');toast('Backup completo scaricato, Cestino e collezioni inclusi')};
+backupJson17=function(){const data={foto:fotoBackup44,app:'LolloGpx',version:'0.2.5',exportedAt:new Date().toISOString(),tracks:tracks,savedSegments:savedSegments17,mapSettings:mapSettings17,alpha18:extras18,alpha19:extras19,recordSettings:REC20.settings};const d=new Date(),p=n=>String(n).padStart(2,'0');downloadBlob17(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'LolloTrek-backup-'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'.json');toast('Backup completo scaricato, Cestino e collezioni inclusi')};
 restoreJson17=async function(file){try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.tracks))throw new Error('backup non riconosciuto');if(!confirm('Ripristinare il backup con '+data.tracks.length+' tracce?\n\nOK: continua.\nAnnulla: non fare niente.'))return;const replace=confirm('Come ripristino?\n\nOK: sostituisci la libreria attuale.\nAnnulla: unisci alla libreria attuale.');pushHistory('Ripristino del backup');if(replace){tracks=data.tracks.map(t=>ensureTrack18(ensureTrack17(t)));savedSegments17=data.savedSegments||[];if(data.alpha18)extras18=Object.assign(extras18,data.alpha18)}else{const ids=new Set(tracks.map(t=>t.id));data.tracks.map(t=>ensureTrack18(ensureTrack17(t))).forEach(t=>{if(ids.has(t.id))t.id='t'+Date.now()+Math.random().toString(16).slice(2);tracks.push(t)});savedSegments17=savedSegments17.concat(data.savedSegments||[]);if(data.alpha18){const cids=new Set(extras18.collections.map(c=>c.id));(data.alpha18.collections||[]).forEach(c=>{if(!cids.has(c.id))extras18.collections.push(c)});const zids=new Set(extras18.privacyZones.map(z=>z.id));(data.alpha18.privacyZones||[]).forEach(z=>{if(!zids.has(z.id))extras18.privacyZones.push(z)});const fids=new Set(extras18.savedFilters.map(f=>f.id));(data.alpha18.savedFilters||[]).forEach(f=>{if(!fids.has(f.id))extras18.savedFilters.push(f)})}}const wms=data.alpha19&&data.alpha19.customWms;if(wms&&(replace||!extras19.customWms)){try{createCustomWms19(wms.url,wms.layer,wms.name)}catch(e){}}if(replace&&data.recordSettings){try{localStorage.setItem('lollogpx-record-settings20',JSON.stringify(data.recordSettings))}catch(e){}applyRecordSettings20()}if(data.mapSettings)Object.assign(mapSettings17,data.mapSettings);selectedId=(activeTracks17()[0]||tracks[0]||{}).id||null;saveExtras18();applyMapSettings17();render();fit(sel());toast('Backup ripristinato')}catch(e){toast('Ripristino non riuscito: '+e.message)}};
 // Privacy applicata solo alla copia esportata
 function privacySettings18(){const p=extras18.privacy;if($('privacyMode18'))p.mode=$('privacyMode18').value;if($('privacyStart18'))p.start=Math.max(0,+ $('privacyStart18').value||0);if($('privacyEnd18'))p.end=Math.max(0,+ $('privacyEnd18').value||0);if($('privacyZoneRadius18'))p.zoneRadius=Math.max(10,+ $('privacyZoneRadius18').value||500);return p}
@@ -1363,7 +1363,7 @@ const _gpxXml17=gpxXml;
 gpxXml=function(t,mode){mode=mode||($('exportMode')?$('exportMode').value:'clean');let out;
  if(privacyActive18()){const copy=applyPrivacy18(clone17(t));out=_gpxXml17(copy,mode==='original'?'complete':mode)}
  else out=_gpxXml17(t,mode);
- return out.replace('LolloTrek 0.2.1','LolloTrek 0.2.1')};
+ return out.replace('LolloTrek 0.2.5','LolloTrek 0.2.5')};
 function exportScope18(){const scope=$('exportScope18')?$('exportScope18').value:'filtered';let list=scope==='checked'?tracks.filter(t=>checkedTracks.has(t.id)):scope==='all'?activeTracks17():filteredTracks18();return list.filter(t=>!t.deleted)}
 function safeFolder18(s){return String(s||'Senza nome').replace(/[\\/:*?"<>|]+/g,'-').trim()||'Senza nome'}
 async function exportFolders18(){const list=exportScope18();if(!list.length){toast('Nessuna traccia da esportare');return}const by=$('folderBy18')?$('folderBy18').value:'vallata';const zip=new JSZip();const used=new Set();let files=0;
@@ -1375,7 +1375,7 @@ function multitrackGpx18(list){let mode=$('exportMode')?$('exportMode').value:'c
   if(mode==='complete')(t.waypoints||[]).forEach(w=>{let inner='';if(w.ele!==null&&w.ele!==undefined)inner+='<ele>'+w.ele+'</ele>';if(w.time)inner+='<time>'+esc(w.time)+'</time>';inner+='<name>'+esc(w.name||'Waypoint')+'</name>';if(w.desc)inner+='<desc>'+esc(w.desc)+'</desc>';if(w.foto)inner+='<link href="foto/'+w.foto+'.jpg"><text>Foto</text></link>';if(w.sym)inner+='<sym>'+esc(w.sym)+'</sym>';if(w.type)inner+='<type>'+esc(w.type)+'</type>';wpts.push('<wpt lat="'+w.lat+'" lon="'+w.lon+'">'+inner+'</wpt>')});
   if(t.kind==='rte')bodies.push('<rte><name>'+esc(t.name)+'</name>'+t.segments.flat().map(p=>pointXml17(p,mode,'rtept')).join('')+'</rte>');
   else bodies.push('<trk><name>'+esc(t.name)+'</name>'+t.segments.map(seg=>'<trkseg>'+seg.map(p=>pointXml17(p,mode,'trkpt')).join('')+'</trkseg>').join('')+'</trk>')});
- return'<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloTrek 0.2.1" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>LolloTrek multitrack</name></metadata>'+wpts.join('')+bodies.join('')+'</gpx>'}
+ return'<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloTrek 0.2.5" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>LolloTrek multitrack</name></metadata>'+wpts.join('')+bodies.join('')+'</gpx>'}
 function exportMulti18(){const list=exportScope18();if(!list.length){toast('Nessuna traccia da esportare');return}downloadBlob17(new Blob([multitrackGpx18(list)],{type:'application/gpx+xml'}),'LolloTrek-multitrack.gpx');toast(list.length+' tracce in un GPX multitrack'+(privacyActive18()?'. Privacy applicata alla copia':''))}
 function csvText18(list){const q=v=>'"'+String(v===null||v===undefined?'':v).replace(/"/g,'""')+'"';const rows=[['Nome','Vallata','Partenza','Attività','Anno','Collezioni','Km','D+ m','D- m','Punti','Pezzi','Waypoint','Preferita','Nel Cestino','Tipo']];
  list.forEach(t=>{ensureTrack18(t);guessMeta(t);const st=stats(t);rows.push([t.name,t.vallata||'',privacyActive18()?'nascosta':(t.partenza||''),t.activity,t.year,t.collections.map(collectionName18).join(', '),(st.d/1000).toFixed(2).replace('.',','),Math.round(st.up),Math.round(st.down),st.n,t.segments.length,(t.waypoints||[]).length,t.favorite?'sì':'no',t.deleted?'sì':'no',t.kind])});
@@ -1410,7 +1410,7 @@ if($('privacyEnd18'))$('privacyEnd18').value=extras18.privacy.end;
 if($('privacyZoneRadius18'))$('privacyZoneRadius18').value=extras18.privacy.zoneRadius;
 tracks.forEach(ensureTrack18);populateFilterOptions18();renderLibrary();
 setTimeout(async()=>{try{const state=await idbGet17('state');if(state&&state.alpha18&&(state.alpha18.updatedAt||0)>(extras18.updatedAt||0)){extras18=Object.assign(extras18,state.alpha18);saveExtras18();render()}}catch(e){}},900);
-window.LolloGpx18={version:'0.2.1',filteredTracks18,applyPrivacy18,multitrackGpx18,csvText18,getExtras:()=>extras18,gesture:window.LolloGesture18};
+window.LolloGpx18={version:'0.2.5',filteredTracks18,applyPrivacy18,multitrackGpx18,csvText18,getExtras:()=>extras18,gesture:window.LolloGesture18};
 
 
 // --- alpha.20c: sorgenti regionali verificate e sentieri importabili ---
@@ -1512,7 +1512,7 @@ renderRegional19();
 if(extras19.customWms){try{createCustomWms19(extras19.customWms.url,extras19.customWms.layer,extras19.customWms.name)}catch(e){}}
 renderCustomWms19();
 applyMapSettings17();render();
-window.LolloGpx19={version:'0.2.1',regionalSources19:regionalSources19,buildTrailQuery19:buildTrailQuery19,parseOsmRelation19:parseOsmRelation19,importOsmRelationData19:importOsmRelationData19,parseGeoJson19:parseGeoJson19,parseKml19:parseKml19,createCustomWms19:createCustomWms19,getExtras:()=>extras19};
+window.LolloGpx19={version:'0.2.5',regionalSources19:regionalSources19,buildTrailQuery19:buildTrailQuery19,parseOsmRelation19:parseOsmRelation19,importOsmRelationData19:importOsmRelationData19,parseGeoJson19:parseGeoJson19,parseKml19:parseKml19,createCustomWms19:createCustomWms19,getExtras:()=>extras19};
 
 
 // --- alpha.20c: registrazione tracciato GPX ---
@@ -1671,7 +1671,7 @@ function buildRecordedTrack20(){
  const points=segments.reduce((a,s)=>a+s.length,0);if(points<2)return null;
  const name=(REC20.name||($('recordName20')&&$('recordName20').value)||defaultRecordName20()).trim()||defaultRecordName20();
  const summary=fmtDist20(REC20.distance)+' · tempo '+fmtDur20(activeMs20())+' · D+ '+Math.round(REC20.up)+' m · D− '+Math.round(REC20.down)+' m · '+points+' punti';
- const t=ensureTrack18(ensureTrack17({id:'t'+Date.now()+Math.random().toString(16).slice(2),name:name,color:'#c62828',visible:true,kind:'trk',segments:segments,waypoints:JSON.parse(JSON.stringify(REC20.waypoints)),source:'Registrazione GPS LolloTrek',activity:REC20.activity,desc:'Registrazione GPS LolloTrek 0.2.1 · '+summary,metadata:{desc:'Registrazione GPS LolloTrek 0.2.1 · '+summary,time:new Date(REC20.startedAt||Date.now()).toISOString(),keywords:'registrazione GPS, LolloTrek'},scheda:{registrazione:'GPS',profilo:REC20.settings.profile,punti:String(points),precisioneMedia:REC20.accepted?'±'+Math.round(REC20.accSum/REC20.accepted)+' m':''},recordedAt:REC20.startedAt||Date.now(),durationMs:activeMs20(),createdAt:Date.now(),importedAt:Date.now()}));
+ const t=ensureTrack18(ensureTrack17({id:'t'+Date.now()+Math.random().toString(16).slice(2),name:name,color:'#c62828',visible:true,kind:'trk',segments:segments,waypoints:JSON.parse(JSON.stringify(REC20.waypoints)),source:'Registrazione GPS LolloTrek',activity:REC20.activity,desc:'Registrazione GPS LolloTrek 0.2.5 · '+summary,metadata:{desc:'Registrazione GPS LolloTrek 0.2.5 · '+summary,time:new Date(REC20.startedAt||Date.now()).toISOString(),keywords:'registrazione GPS, LolloTrek'},scheda:{registrazione:'GPS',profilo:REC20.settings.profile,punti:String(points),precisioneMedia:REC20.accepted?'±'+Math.round(REC20.accSum/REC20.accepted)+' m':''},recordedAt:REC20.startedAt||Date.now(),durationMs:activeMs20(),createdAt:Date.now(),importedAt:Date.now()}));
  guessMeta(t);t.originalText=_gpxXml17(t,'complete');t.originalFingerprint=trackFingerprint17(t);return t;
 }
 function exportRecorded20(t){
@@ -1757,7 +1757,7 @@ window.addEventListener('beforeunload',e=>{if((REC20.state==='recording'||REC20.
 setInterval(()=>{if(REC20.state==='recording'||REC20.state==='paused')updateRecordUi20()},500);
 updateBattery20();updateRecordUi20();loadDraft20();
 if(new URLSearchParams(location.search).get('tab')==='registra')setTimeout(()=>openPanel('registra'),300);
-window.LolloGpx20={version:'0.2.1',start:startRecording20,pause:pauseRecording20,resume:resumeRecording20,stop:stopRecording20,discard:discardRecording20,onPosition:onPosition20,onError:onGeoError20,getState:()=>REC20,saveDraft:()=>saveDraft20(true),loadDraft:loadDraft20,buildTrack:buildRecordedTrack20};
+window.LolloGpx20={version:'0.2.5',start:startRecording20,pause:pauseRecording20,resume:resumeRecording20,stop:stopRecording20,discard:discardRecording20,onPosition:onPosition20,onError:onGeoError20,getState:()=>REC20,saveDraft:()=>saveDraft20(true),loadDraft:loadDraft20,buildTrack:buildRecordedTrack20};
 
 
 // --- alpha.20c: prestazioni libreria grande e Gemelle non bloccanti ---
@@ -2191,7 +2191,7 @@ gpxXml=function(t,mode){const out=_gpxXml26(t,mode);if(!t||!String(t.sourceKey||
 let head27=null;
 function headApply27(){const h=head27;if(!h||h.angle===null||!h.centered)return;const el=map.getContainer();
  if(!h.rotated){h.rotated=true;const d=Math.ceil(Math.hypot(innerWidth,innerHeight));Object.assign(el.style,{position:'fixed',width:d+'px',height:d+'px',left:(innerWidth-d)/2+'px',top:(innerHeight-d)/2+'px',right:'auto',bottom:'auto'});document.body.classList.add('heading27');map.invalidateSize({animate:false})}
- el.style.transform='rotate('+(-h.angle)+'deg)';const svg=$('compassBtn').querySelector('svg');svg.style.transform='rotate('+(-h.angle-45)+'deg)'}
+ el.style.transform='rotate('+(-h.angle)+'deg)';const svg=$('compassBtn').querySelector('svg');svg.style.transform='rotate('+(-h.angle)+'deg)'}
 function headSet27(value){const h=head27;if(!h||!isFinite(value))return;value=(value%360+360)%360;
  if(h.angle===null)h.angle=value;else{const diff=((value-h.angle)%360+540)%360-180;if(Math.abs(diff)<3)return;h.angle+=diff*.35}headApply27()}
 function headFix27(pos){const h=head27;if(!h)return;const c=pos.coords;const primo=!h.centered;h.centered=true;h.pos=[c.latitude,c.longitude];h.moving=c.speed!==null&&c.speed>1.2&&c.heading!==null&&isFinite(c.heading);
@@ -2211,7 +2211,7 @@ function headStop27(){const h=head27;if(!h)return;libera43(false);dita43.clear()
  h.off.forEach(k=>map[k].enable());$('compassBtn').classList.remove('on27');$('compassBtn').querySelector('small').textContent='N';$('compassBtn').querySelector('svg').style.transform=''}
 const headDot27=document.createElement('div');headDot27.id='headDot27';document.body.appendChild(headDot27);
 const headCredit27=document.createElement('div');headCredit27.id='headCredit27';document.body.appendChild(headCredit27);
-$('compassBtn').onclick=()=>{if(head27){headStop27();toast('Nord in alto')}else{headStart27();if(head27)headCredit27.textContent=(document.querySelector('.leaflet-control-attribution')||{}).textContent||''}};
+$('compassBtn').onclick=()=>{if(head27){headStop27();toast('Nord in alto')}else if(PIANO57.on){toast('Mentre pianifichi il nord resta in alto')}else{headStart27();if(head27)headCredit27.textContent=(document.querySelector('.leaflet-control-attribution')||{}).textContent||''}};
 // alpha.43: la direzione resta fissa anche mentre sposti o ingrandisci la mappa.
 const dita43=new Map();let gesto43=null;
 const torna43=document.createElement('button');torna43.id='torna43';torna43.type='button';torna43.textContent='◎ Torna su di me';document.body.appendChild(torna43);
@@ -3833,7 +3833,7 @@ try{PIANO57.via=localStorage.getItem('lollotrek-via58')==='sentieri'?'sentieri':
 const TRATTI57=new Map();   // i tratti già calcolati non si richiedono di nuovo
 try{const v=JSON.parse(localStorage.getItem('lollotrek-piano57'));if(v&&Array.isArray(v.punti)){PIANO57.punti=v.punti;PIANO57.salvato=!!v.salvato}}catch(e){}
 const ricorda57=()=>{try{localStorage.setItem('lollotrek-piano57',JSON.stringify({punti:PIANO57.punti,salvato:PIANO57.salvato}))}catch(e){}};
-const chiave57=(a,b)=>(b.retta?'R':PIANO57.via)+[a.lat,a.lon,b.lat,b.lon].map(n=>n.toFixed(6)).join(',');
+const chiave57=(a,b)=>(b.vuoto?'V':b.mano?'M'+b.mano.join(';')+'|':b.retta?'R':PIANO57.via)+[a.lat,a.lon,b.lat,b.lon].map(n=>n.toFixed(6)).join(',');
 // salita e discesa: si contano solo i dislivelli di almeno 5 m, il resto è rumore
 function dislivello57(pt){let su=0,giu=0,rif=null;for(const p of pt){const z=p[2];if(z===null||z===undefined)continue;if(rif===null)rif=z;else if(z-rif>=5){su+=z-rif;rif=z}else if(rif-z>=5){giu+=rif-z;rif=z}}return{su,giu}}
 async function quote57(pt){
@@ -3859,83 +3859,178 @@ async function vie58(punti){const lista=punti.map(p=>({lat:+p.lat.toFixed(6),lon
  try{return{pt:await brouter58(lista,PIANO57.via),riserva:false}}catch(e){return{pt:await osrm58(lista),riserva:true}}}
 async function calcola57(a,b,t,via){
  let pt=[[a.lat,a.lon],[b.lat,b.lon]];t.fallito=false;t.riserva=false;
- if(!b.retta){try{pt=await brouter58([a,b],via)}catch(e){try{pt=await osrm58([a,b]);t.riserva=true}catch(e2){t.fallito=true}}}
+ if(b.mano)pt=[[a.lat,a.lon,a.z],...b.mano,[b.lat,b.lon,b.z]];
+ else if(!b.retta){try{pt=await brouter58([a,b],via)}catch(e){try{pt=await osrm58([a,b]);t.riserva=true}catch(e2){t.fallito=true}}}
  const conQuote=pt.every(p=>Number.isFinite(p[2]));
  t.punti=pt.map(p=>[p[0],p[1],conQuote?p[2]:null]);t.pronto=true;disegna57();
  if(conQuote){t.quote=true;return}
  try{t.punti=await quote57(pt.map(p=>[p[0],p[1]]));t.quote=true}catch(e){t.quote=false}}
 function tratti57(){const P=PIANO57.punti,out=[];for(let i=1;i<P.length;i++){const k=chiave57(P[i-1],P[i]);let t=TRATTI57.get(k);
-  if(!t){const a=P[i-1],b=P[i],via=PIANO57.via;t={pronto:false,punti:[[a.lat,a.lon,null],[b.lat,b.lon,null]]};TRATTI57.set(k,t);
+  if(!t){const a=P[i-1],b=P[i],via=PIANO57.via;t={pronto:false,punti:[[a.lat,a.lon],...(b.mano||[]),[b.lat,b.lon]].map(p=>[p[0],p[1],null])};TRATTI57.set(k,t);
    // una richiesta alla volta, per non pesare sui servizi gratuiti
+   if(b.vuoto){t.pronto=true;t.quote=true;t.vuoto=true}else
    PIANO57.coda=PIANO57.coda.then(()=>calcola57(a,b,t,via)).then(()=>{disegna57();return new Promise(f=>setTimeout(f,400))}).catch(()=>{})}
   out.push(t)}return out}
-function riassunto57(){const tr=tratti57();let d=0,su=0,giu=0;for(const t of tr){for(let i=1;i<t.punti.length;i++)d+=distM(t.punti[i-1],t.punti[i]);const q=dislivello57(t.punti);su+=q.su;giu+=q.giu}
- return{tr,d,su,giu,inCorso:tr.some(t=>!t.pronto||t.quote===undefined),senzaQuote:tr.some(t=>t.quote===false),falliti:tr.filter(t=>t.fallito).length,riserva:tr.filter(t=>t.riserva).length}}
+function riassunto57(){const tr=tratti57();let d=0,su=0,giu=0;for(const t of tr){if(t.vuoto)continue;for(let i=1;i<t.punti.length;i++)d+=distM(t.punti[i-1],t.punti[i]);const q=dislivello57(t.punti);su+=q.su;giu+=q.giu}
+ return{tr,d,su,giu,buchi:tr.filter(t=>t.vuoto).length,inCorso:tr.some(t=>!t.pronto||t.quote===undefined),senzaQuote:tr.some(t=>t.quote===false),falliti:tr.filter(t=>t.fallito).length,riserva:tr.filter(t=>t.riserva).length}}
 function disegna57(){const box=$('piano57');if(!box||!PIANO57.on)return;const P=PIANO57.punti,r=riassunto57();
  PIANO57.linee.clearLayers();PIANO57.segni.clearLayers();
  r.tr.forEach((t,i)=>{const retta=P[i+1].retta||t.fallito,ll=t.punti.map(p=>[p[0],p[1]]);
+  if(t.vuoto){L.polyline(ll,{pane:'piano57',color:'#fff',weight:7,opacity:.8,interactive:false}).addTo(PIANO57.linee);
+   L.polyline(ll,{pane:'piano57',color:'#616161',weight:3,dashArray:'2 8',interactive:false,className:'buco57'}).addTo(PIANO57.linee);
+   L.polyline(ll,{pane:'piano57',weight:26,opacity:0,className:'presa57',bubblingMouseEvents:false}).addTo(PIANO57.linee).on('click',()=>{if(!PIANO57.gomma&&Date.now()-fine57>500)riempi57(i+1)});return}
   L.polyline(ll,{pane:'piano57',color:'#fff',weight:8,opacity:.9,interactive:false}).addTo(PIANO57.linee);
   L.polyline(ll,{pane:'piano57',color:t.fallito?'#d32f2f':'#e65100',weight:4,dashArray:retta?'8 8':null,interactive:false}).addTo(PIANO57.linee);
   // striscia larga e invisibile: toccandola si aggiunge una tappa in quel tratto
-  L.polyline(ll,{pane:'piano57',weight:26,opacity:0,className:'presa57',bubblingMouseEvents:false}).addTo(PIANO57.linee).on('click',e=>inserisci57(i+1,e.latlng))});
+  L.polyline(ll,{pane:'piano57',weight:26,opacity:0,className:'presa57',bubblingMouseEvents:false}).addTo(PIANO57.linee).on('click',e=>{if(!PIANO57.gomma&&Date.now()-fine57>500)inserisci57(i+1,e.latlng)})});
  P.forEach((p,i)=>{const nome=i===0?'P':i===P.length-1?'A':String(i);
-  const m=L.marker([p.lat,p.lon],{draggable:true,keyboard:false,icon:L.divIcon({className:'tappa57'+(i===0?' via':i===P.length-1?' arrivo':''),html:'<span>'+nome+'</span>',iconSize:[34,34],iconAnchor:[17,17]})}).addTo(PIANO57.segni);
-  m.on('dragend',()=>{const q=m.getLatLng();cambia57(P.map((x,j)=>j===i?{...x,lat:q.lat,lon:q.lng}:x))});
-  m.on('click',()=>{const t=el29('button',{type:'button',className:'btn togli57',textContent:'Togli questa tappa',style:'min-height:44px;background:#1c2220;color:#fff;border:0;border-radius:10px',onclick:()=>{map.closePopup();cambia57(P.filter((_,j)=>j!==i))}});L.popup({autoPanPaddingTopLeft:[20,120]}).setLatLng(m.getLatLng()).setContent(t).openOn(map)})});
+  const m=L.marker([p.lat,p.lon],{draggable:!(PIANO57.mano||PIANO57.gomma),keyboard:false,icon:L.divIcon({className:'tappa57'+(i===0?' via':i===P.length-1?' arrivo':''),html:'<span>'+nome+'</span>',iconSize:[34,34],iconAnchor:[17,17]})}).addTo(PIANO57.segni);
+  m.on('dragend',()=>{const q=m.getLatLng();cambia57(P.map((x,j)=>j===i?{...x,lat:q.lat,lon:q.lng,z:undefined}:x))});
+  m.on('click',()=>{const t=el29('button',{type:'button',className:'btn togli57',textContent:'Togli questa tappa',style:'min-height:44px;background:#1c2220;color:#fff;border:0;border-radius:10px',onclick:()=>{map.closePopup();togli57(i)}});const box=el29('div',null,t),b=P[i].vuoto?i:P[i+1]&&P[i+1].vuoto?i+1:0;
+   if(b)box.prepend(el29('button',{type:'button',className:'btn richiudi57',textContent:'Richiudi il pezzo cancellato',style:'display:block;min-height:44px;margin-bottom:6px;background:#2e7d32;color:#fff;border:0;border-radius:10px',onclick:()=>{map.closePopup();riempi57(b)}}));
+   L.popup({autoPanPaddingTopLeft:[20,120]}).setLatLng(m.getLatLng()).setContent(box).openOn(map)})});
  const testo=$('dati57');
  if(P.length<2)testo.replaceChildren(el29('b',{textContent:P.length?'Ora tocca la tappa o l’arrivo':'Tocca la mappa dove parti'}),el29('small',{textContent:'Puoi trascinare i punti e toccare la linea per aggiungere una tappa.'}));
  else testo.replaceChildren(el29('b',{textContent:metri47(r.d)+' · salita '+Math.round(r.su)+' m · discesa '+Math.round(r.giu)+' m'}),
   el29('small',{textContent:(r.inCorso?'Sto calcolando…':'Tempo circa '+tempo38(r.d,r.su,r.giu)+' senza soste')+(r.senzaQuote?' · quote non disponibili per qualche tratto':'')}),
+  ...(r.buchi?[el29('small',{className:'err57',textContent:(r.buchi>1?r.buchi+' pezzi cancellati':'Un pezzo cancellato')+': ridisegnalo «A mano», o toccalo per richiuderlo.'})]:[]),
   ...(r.riserva?[el29('small',{className:'err57',textContent:'Servizio principale non disponibile per '+(r.riserva>1?r.riserva+' tratti':'un tratto')+': il percorso può essere più lungo.'})]:[]),
   ...(r.falliti?[el29('small',{className:'err57',textContent:r.falliti+(r.falliti>1?' tratti non calcolati':' tratto non calcolato')+': linea retta in rosso. Sposta il punto o tocca «Ricalcola».'})]:[]));
  $('ricalcola57').style.display=r.falliti||r.riserva||r.senzaQuote?'':'none';
  $('via57').textContent=PIANO57.via==='corta'?'⚡ Più corto':'🥾 Sentieri';
  $('annulla57').disabled=!PIANO57.storia.length;for(const id of ['anello57','inverti57','salva57'])$(id).disabled=P.length<2;
- $('modo57').textContent=PIANO57.retta?'📏 Prossimo tratto: retta':'🧭 Prossimo tratto: su vie'}
+ const modo=PIANO57.gomma?'':PIANO57.mano?'mano':PIANO57.retta?'lineare':'assistita';
+ for(const m of ['assistita','lineare','mano']){$(m+'57').classList.toggle('attiva',m===modo);$(m+'57').setAttribute('aria-pressed',m===modo)}
+ $('gomma57').textContent=PIANO57.gomma?'🧽 Gomma: SÌ':'🧽 Gomma';$('gomma57').classList.toggle('attiva',!!PIANO57.gomma);$('gomma57').setAttribute('aria-pressed',!!PIANO57.gomma);$('gomma57').disabled=!P.length;presa57()}
+const AVVISI57={assistita:'Assistita: tocca la mappa, il percorso segue vie e sentieri',lineare:'Lineare: tocca la mappa, i punti si uniscono in linea diritta',mano:'A mano: disegna con un dito. Con due dita sposti e ingrandisci la mappa'};
+function modo57(m){PIANO57.gomma=false;PIANO57.mano=m==='mano';PIANO57.retta=m==='lineare';map.closePopup();disegna57();toast(AVVISI57[m])}
 function cambia57(punti){PIANO57.storia.push(PIANO57.punti);if(PIANO57.storia.length>60)PIANO57.storia.shift();PIANO57.punti=punti;PIANO57.salvato=false;ricorda57();disegna57()}
 const tappa57=ll=>({lat:+ll.lat.toFixed(6),lon:+ll.lng.toFixed(6),retta:PIANO57.retta});
-function aggiungi57(ll,nome){const P=PIANO57.punti,u=P[P.length-1];
+function aggiungi57(ll,nome,diritto){const P=PIANO57.punti,u=P[P.length-1];
  if(u&&map.latLngToContainerPoint([u.lat,u.lon]).distanceTo(map.latLngToContainerPoint(ll))<10)return;
- cambia57(P.concat(nome?{...tappa57(ll),nome}:tappa57(ll)))}
-function inserisci57(i,ll){const P=PIANO57.punti;cambia57(P.slice(0,i).concat({...tappa57(ll),retta:P[i].retta},P.slice(i)))}
+ const t=tappa57(ll);if(diritto)t.retta=true;
+ cambia57(P.concat(nome?{...t,nome}:t))}
+function inserisci57(i,ll){const P=PIANO57.punti;if(P[i].mano){dividi57(i,ll);return}cambia57(P.slice(0,i).concat({...tappa57(ll),retta:P[i].retta},P.slice(i)))}
 function invertiPiano57(){const P=PIANO57.punti;
  // il tipo (sentiero o retta) appartiene al tratto: va spostato insieme a lui
- cambia57(P.slice().reverse().map((p,i)=>({...p,retta:i?P[P.length-i].retta:false})))}
+ cambia57(P.slice().reverse().map((p,i)=>{const q={...p,retta:i?P[P.length-i].retta:false};delete q.mano;delete q.vuoto;if(i&&P[P.length-i].vuoto)q.vuoto=true;if(i&&P[P.length-i].mano)q.mano=P[P.length-i].mano.slice().reverse();return q}))}
 function salvaPiano57(){const r=riassunto57();if(PIANO57.punti.length<2)return;
  if(r.inCorso){toast('Aspetta la fine del calcolo, poi salva');return}
  if(r.falliti&&!confirm('Ci sono tratti in linea retta perché il calcolo non è riuscito. Salvo lo stesso?'))return;
  const nome=prompt('Nome del percorso','Percorso del '+new Date().toLocaleDateString('it-IT'));if(nome===null)return;
- const seg=[];for(const t of r.tr)for(const p of t.punti){const u=seg[seg.length-1];if(!u||distM(u,p)>.5)seg.push(p[2]===null?[p[0],p[1]]:p.slice())}
+ if(r.buchi&&!confirm('C’è un pezzo cancellato e non ridisegnato. Salvo il percorso diviso in più parti?'))return;
+ let seg=[];const segmenti=[seg];for(const t of r.tr){if(t.vuoto){seg=[];segmenti.push(seg);continue}for(const p of t.punti){const u=seg[seg.length-1];if(!u||distM(u,p)>.5)seg.push(p[2]===null?[p[0],p[1]]:p.slice())}}
  pushHistory('Percorso pianificato');
- const t=ensureTrack17({id:'t'+Date.now(),name:nome.trim()||'Percorso pianificato',color:colors[tracks.length%colors.length],visible:true,kind:'trk',segments:[seg],waypoints:PIANO57.punti.filter(p=>p.nome).map(p=>({lat:p.lat,lon:p.lon,name:p.nome})),source:'Pianificato con LolloTrek',createdAt:Date.now()});
+ const t=ensureTrack17({id:'t'+Date.now(),name:nome.trim()||'Percorso pianificato',color:colors[tracks.length%colors.length],visible:true,kind:'trk',segments:segmenti.filter(s=>s.length>1),waypoints:PIANO57.punti.filter(p=>p.nome).map(p=>({lat:p.lat,lon:p.lon,name:p.nome})),source:'Pianificato con LolloTrek',createdAt:Date.now()});
  tracks.push(t);selectedId=t.id;selAB=[];PIANO57.salvato=true;ricorda57();chiudiPiano57();render();fit(t);save();toast('Salvato in Libreria: «'+t.name+'». Per seguirlo: Menu → Segui la traccia')}
+// --- 0.2.2: «prossimo tratto: matita», il tratto si disegna col dito ---
+let fine57=0;
+function presa57(){const attiva=!!(PIANO57.on&&(PIANO57.mano||PIANO57.gomma));if(attiva===!!PIANO57.presa)return;PIANO57.presa=attiva;const c=map.getContainer();
+ if(attiva){map.dragging.disable();c.style.touchAction='none'}else{map.dragging.enable();c.style.touchAction=''}}
+function togli57(i){const P=PIANO57.punti,via=P[i],Q=P.map(p=>({...p})),dopo=Q[i+1];
+ if(dopo&&(via.vuoto||dopo.vuoto)){dopo.vuoto=true;delete dopo.mano}
+ else if(dopo&&dopo.mano){if(via.mano)dopo.mano=via.mano.concat([[via.lat,via.lon]],dopo.mano);else delete dopo.mano}
+ Q.splice(i,1);while(Q.length>1&&Q[Q.length-1].vuoto)Q.pop();if(i===0&&Q[0]){delete Q[0].vuoto;delete Q[0].mano;Q[0].retta=false}cambia57(Q)}
+function dividi57(i,ll){const P=PIANO57.punti,m=P[i].mano,p=map.latLngToLayerPoint(ll);let k=-1,d=Infinity;
+ m.forEach((x,j)=>{const q=map.latLngToLayerPoint(x).distanceTo(p);if(q<d){d=q;k=j}});if(k<0)return;
+ cambia57(P.slice(0,i).concat({lat:m[k][0],lon:m[k][1],retta:false,mano:m.slice(0,k)},{...P[i],mano:m.slice(k+1)},P.slice(i+1)))}
+const RAGGIO57=18;
+function riempi57(i){cambia57(PIANO57.punti.map((x,j)=>{if(j!==i)return x;const q={...x,retta:!!(PIANO57.retta||PIANO57.mano)};delete q.vuoto;return q}))}
+function riempiCol57(P,ll,da,a,vicino){
+ const primo=ll[0],ultimo=ll[ll.length-1],dentro=ll.slice(1,-1),rovescio=dentro.slice().reverse(),qui=c=>({lat:c[0],lon:c[1],retta:false});
+ for(let i=1;i<P.length;i++){if(!P[i].vuoto)continue;const A=P[i-1],B={...P[i]};delete B.vuoto;delete B.mano;
+  const fai=(...n)=>{cambia57(P.slice(0,i).concat(...n,P.slice(i+1)));return true};
+  if(vicino(A,da)&&vicino(B,a))return fai({...B,retta:false,mano:dentro});
+  if(vicino(B,da)&&vicino(A,a))return fai({...B,retta:false,mano:rovescio});
+  if(vicino(A,da))return fai({...qui(ultimo),mano:dentro},P[i]);
+  if(vicino(B,da))return fai({...qui(ultimo),vuoto:true},{...B,retta:false,mano:rovescio});
+  if(vicino(B,a))return fai({...qui(primo),vuoto:true},{...B,retta:false,mano:dentro});
+  if(vicino(A,a))return fai({...qui(primo),mano:rovescio},P[i])}
+ return false}
+// cancella quello che sta sotto il dito; ciò che resta di un tratto diventa un disegno fisso
+function cancella57(dito){
+ const P=PIANO57.punti,r=riassunto57();if(!P.length)return;
+ if(r.inCorso){toast('Aspetta la fine del calcolo, poi cancella');return}
+ const px=c=>map.latLngToContainerPoint(c);
+ const sotto=c=>{const q=px(c);if(dito.length<2)return q.distanceTo(dito[0])<=RAGGIO57;for(let i=1;i<dito.length;i++)if(L.LineUtil.pointToSegmentDistance(q,dito[i-1],dito[i])<=RAGGIO57)return true;return false};
+ if(P.length===1){if(sotto([P[0].lat,P[0].lon]))cambia57([]);return}
+ const tondo=c=>Number.isFinite(c[2])?[+c[0].toFixed(6),+c[1].toFixed(6),Math.round(c[2]*10)/10]:[+c[0].toFixed(6),+c[1].toFixed(6)],capo=c=>{const t=tondo(c);return{lat:t[0],lon:t[1],z:t[2]}},pezzi=[];let toccato=false;
+ for(let i=1;i<P.length;i++){const B=P[i];if(B.vuoto)continue;const g=r.tr[i-1].punti,d=[{c:[g[0][0],g[0][1],g[0][2]],vero:true}];
+  for(let j=1;j<g.length;j++){const a=g[j-1],b=g[j],n=Math.max(1,Math.min(400,Math.ceil(px([a[0],a[1]]).distanceTo(px([b[0],b[1]]))/6)));
+   for(let k=1;k<=n;k++)d.push({c:[a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,Number.isFinite(a[2])&&Number.isFinite(b[2])?a[2]+(b[2]-a[2])*k/n:null],vero:k===n})}
+  const via=d.map(x=>sotto(x.c));
+  if(!via.includes(true)){pezzi.push({da:P[i-1],a:B});continue}
+  toccato=true;
+  for(let s=0;s<d.length;s++){if(via[s])continue;let e=s;while(e+1<d.length&&!via[e+1])e++;
+   if(e>s&&px(d[s].c).distanceTo(px(d[e].c))>=6){const da=s===0?{...P[i-1],z:tondo(d[0].c)[2]}:{...capo(d[s].c),retta:false};
+    const a=e===d.length-1?{...B,z:tondo(d[e].c)[2]}:capo(d[e].c);
+    a.retta=false;a.mano=d.slice(s+1,e).filter(x=>x.vero).map(x=>tondo(x.c));pezzi.push({da,a})}
+   s=e}}
+ if(!toccato)return;
+ const pulito=x=>{const q={...x,retta:false};delete q.mano;delete q.vuoto;return q},stesso=(x,y)=>Math.abs(x.lat-y.lat)<2e-6&&Math.abs(x.lon-y.lon)<2e-6,Q=[];
+ for(const z of pezzi){const u=Q[Q.length-1];if(!u)Q.push(pulito(z.da));else if(!stesso(u,z.da))Q.push({...pulito(z.da),vuoto:true});else if(u.z===undefined&&z.da.z!==undefined)Q[Q.length-1]={...u,z:z.da.z};Q.push(z.a)}
+ cambia57(Q)}
+// pt = punti dello schermo lungo il dito
+function chiudiTratto57(pt){
+ const P=PIANO57.punti,u=P[P.length-1],fine=pt[pt.length-1];
+ const ll=L.LineUtil.simplify(pt,1.5).map(p=>{const q=map.containerPointToLatLng(p);return[+q.lat.toFixed(6),+q.lng.toFixed(6)]});
+ const px=x=>map.latLngToContainerPoint([x.lat,x.lon]),vicino=(x,q)=>px(x).distanceTo(q)<28;
+ if(riempiCol57(P,ll,pt[0],fine,vicino))return;
+ let a=ll.shift(),b=ll.pop()||a;
+ // se finisce vicino alla partenza, chiude il giro proprio lì
+ if(P.length&&map.latLngToContainerPoint([P[0].lat,P[0].lon]).distanceTo(fine)<28)b=[P[0].lat,P[0].lon];
+ let nuovi=P.slice();
+ if(!u)nuovi=[{lat:a[0],lon:a[1],retta:false}];
+ // lontano dall'ultimo punto: lo si raggiunge in linea diritta, poi segue il disegno
+ else if(map.latLngToContainerPoint([u.lat,u.lon]).distanceTo(pt[0])>=28)ll.unshift(a);
+ cambia57(nuovi.concat({lat:b[0],lon:b[1],retta:false,mano:ll}))}
+(function(){const c=map.getContainer(),dita=new Set();let tratto=null,linea=null,doppio=false;
+ const punto=e=>{const r=c.getBoundingClientRect();return L.point(e.clientX-r.left,e.clientY-r.top)};
+ let cerchio=null;
+ const lascia=()=>{tratto=null;if(linea){map.removeLayer(linea);linea=null}if(cerchio){map.removeLayer(cerchio);cerchio=null}};
+ c.addEventListener('pointerdown',e=>{if(!PIANO57.on||!(PIANO57.mano||PIANO57.gomma)||tool!=='hand')return;dita.add(e.pointerId);
+  if(dita.size>1){doppio=true;lascia();return}
+  if(e.button>0||!isMapEvent17(e)||e.target.closest('.segno56,.leaflet-popup'))return;
+  const tappa=!!e.target.closest('.tappa57');
+  tratto={id:e.pointerId,pt:[punto(e)],lungo:false,tappa,gomma:!!PIANO57.gomma};
+  if(tratto.gomma)cerchio=L.circleMarker(map.containerPointToLatLng(tratto.pt[0]),{pane:'piano57',radius:RAGGIO57,color:'#c62828',weight:2,fillColor:'#fff',fillOpacity:.45,interactive:false,className:'cerchio57'}).addTo(map)},true);
+ addEventListener('pointermove',e=>{if(!tratto||e.pointerId!==tratto.id)return;const p=punto(e),u=tratto.pt[tratto.pt.length-1];if(p.distanceTo(u)<2)return;tratto.pt.push(p);if(cerchio)cerchio.setLatLng(map.containerPointToLatLng(p));
+  if(!tratto.lungo&&p.distanceTo(tratto.pt[0])>12){tratto.lungo=true;map.closePopup();linea=L.polyline([],{pane:'piano57',color:tratto.gomma?'#c62828':'#e65100',weight:tratto.gomma?RAGGIO57*2:4,opacity:tratto.gomma?.35:1,interactive:false,className:'matita57'}).addTo(map);tratto.pt.forEach(q=>linea.addLatLng(map.containerPointToLatLng(q)));return}
+  if(linea)linea.addLatLng(map.containerPointToLatLng(p))},true);
+ const su=e=>{dita.delete(e.pointerId);if(doppio){fine57=Date.now();if(!dita.size)doppio=false}
+  if(!tratto||e.pointerId!==tratto.id)return;const t=tratto;lascia();
+  if(t.lungo||(t.gomma&&!t.tappa)){fine57=Date.now();if(e.type==='pointerup')(t.gomma?cancella57:chiudiTratto57)(t.pt)}};
+ addEventListener('pointerup',su,true);addEventListener('pointercancel',su,true)})();
 function apriPiano57(){
  $('panel').classList.remove('open');chiudi45();chiudi46();map.closePopup();if(head27)headStop27();setTool('hand');
  if(PIANO57.punti.length&&PIANO57.salvato){PIANO57.punti=[];PIANO57.storia=[];ricorda57()}
  PIANO57.on=true;document.body.classList.add('piano57');$('piano57').classList.add('on');
  PIANO57.linee.addTo(map);PIANO57.segni.addTo(map);PIANO57.zoomDoppio=map.doubleClickZoom.enabled();map.doubleClickZoom.disable();
  disegna57();if(PIANO57.punti.length){map.fitBounds(PIANO57.punti.map(p=>[p.lat,p.lon]),{paddingTopLeft:[30,110],paddingBottomRight:[30,260],maxZoom:16,animate:false});toast('Riprendo il percorso non salvato')}}
-function chiudiPiano57(){PIANO57.on=false;document.body.classList.remove('piano57');$('piano57').classList.remove('on');map.closePopup();
+function chiudiPiano57(){PIANO57.on=false;PIANO57.gomma=false;presa57();document.body.classList.remove('piano57');$('piano57').classList.remove('on');map.closePopup();
  map.removeLayer(PIANO57.linee);map.removeLayer(PIANO57.segni);if(PIANO57.zoomDoppio)map.doubleClickZoom.enable()}
 (function(){
  const pane=map.createPane('piano57');pane.style.zIndex=470;PIANO57.linee=L.layerGroup();PIANO57.segni=L.layerGroup();
- const st=document.createElement('style');st.textContent='#piano57{position:fixed;left:8px;right:8px;bottom:128px;max-width:480px;margin:0 auto;z-index:1450;display:none;padding:10px;border-radius:16px;background:rgba(18,22,20,.96);color:#fff;font:13px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4)}#piano57.on{display:block}#piano57 #piega57{float:right;margin:0 0 4px 8px;min-width:84px}#piano57.piccolo .tasti57{display:none}#dati57 b{display:block;font-size:16px}#dati57 small{display:block;color:#bbb}#dati57 .err57{color:#ff8a80}#piano57 .tasti57{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}#piano57 button{min-height:44px;border-radius:10px;border:1px solid #666;background:#2a2a2a;color:#fff;font:700 13px/1.2 system-ui,sans-serif;padding:4px;cursor:pointer}#piano57 button:disabled{opacity:.4}#piano57 #salva57{background:#2e7d32;border-color:#81c784}#piano57 #modo57{grid-column:span 2}.tappa57 span{display:block;width:30px;height:30px;line-height:30px;margin:2px;border-radius:50%;background:#e65100;color:#fff;border:2px solid #fff;text-align:center;font:800 14px/30px system-ui;box-shadow:0 1px 5px rgba(0,0,0,.5)}.tappa57.via span{background:#2e7d32}.tappa57.arrivo span{background:#c62828}body.piano57 #tools,body.piano57 #follow30{display:none!important}body.piano57 .leaflet-pane:not(.leaflet-piano57-pane) path.leaflet-interactive,body.piano57 .leaflet-marker-icon:not(.tappa57):not(.segno56){pointer-events:none!important}';document.head.append(st);
+ const st=document.createElement('style');st.textContent='html body.piano57 #toast{top:112px;bottom:auto;z-index:1460}#piano57{position:fixed;left:8px;right:8px;bottom:128px;max-width:480px;margin:0 auto;z-index:1450;display:none;padding:10px;border-radius:16px;background:rgba(18,22,20,.96);color:#fff;font:13px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4)}#piano57.on{display:block}#piano57 #piega57{float:right;margin:0 0 4px 8px;min-width:84px}#piano57.piccolo .tasti57{display:none}#dati57 b{display:block;font-size:16px}#dati57 small{display:block;color:#bbb}#dati57 .err57{color:#ff8a80}#piano57 .tasti57{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}#piano57 button{min-height:44px;border-radius:10px;border:1px solid #666;background:#2a2a2a;color:#fff;font:700 13px/1.2 system-ui,sans-serif;padding:4px;cursor:pointer}#piano57 button:disabled{opacity:.4}#piano57 #salva57{background:#2e7d32;border-color:#81c784}#modi57{clear:both;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:8px}#piano57 #modi57 button.attiva{background:#e65100;border-color:#ffcc80;box-shadow:inset 0 0 0 1px #fff}#piano57 #gomma57.attiva{background:#c62828;border-color:#ff8a80}.tappa57 span{display:block;width:30px;height:30px;line-height:30px;margin:2px;border-radius:50%;background:#e65100;color:#fff;border:2px solid #fff;text-align:center;font:800 14px/30px system-ui;box-shadow:0 1px 5px rgba(0,0,0,.5)}.tappa57.via span{background:#2e7d32}.tappa57.arrivo span{background:#c62828}body.piano57 #tools,body.piano57 #follow30{display:none!important}html body.piano57 #hudStats,html body.piano57 #hudStatus,html body.piano57 #hudCoords{display:none!important}body.piano57 .leaflet-pane:not(.leaflet-piano57-pane)>svg path.leaflet-interactive,body.piano57 .leaflet-pane:not(.leaflet-piano57-pane)>canvas,body.piano57 .leaflet-marker-icon:not(.tappa57):not(.segno56){pointer-events:none!important}';document.head.append(st);
  const b=(id,testo,fa)=>el29('button',{type:'button',id,textContent:testo,onclick:fa});
  document.body.append(el29('div',{id:'piano57',role:'dialog','aria-label':'Pianifica a punti'},el29('button',{type:'button',id:'piega57',textContent:'▾ Riduci',onclick:()=>{const s=$('piano57').classList.toggle('piccolo');$('piega57').textContent=s?'▴ Tasti':'▾ Riduci'}}),el29('div',{id:'dati57'}),
-  el29('div',{className:'tasti57'},
-   b('annulla57','↩ Annulla',()=>{if(PIANO57.storia.length){PIANO57.punti=PIANO57.storia.pop();PIANO57.salvato=false;ricorda57();map.closePopup();disegna57()}}),
-   b('anello57','🔁 Torna al via',()=>{const P=PIANO57.punti,a=P[0];if(distM([a.lat,a.lon],[P[P.length-1].lat,P[P.length-1].lon])<15){toast('Il percorso è già chiuso');return}cambia57(P.concat({lat:a.lat,lon:a.lon,retta:PIANO57.retta}))}),
+  el29('div',{id:'modi57',role:'group','aria-label':'Come si traccia il percorso'},
+   b('assistita57','🧭 Assistita',()=>modo57('assistita')),b('lineare57','📏 Lineare',()=>modo57('lineare')),b('mano57','✏️ A mano',()=>modo57('mano'))),
+  el29('div',{id:'tasti57',className:'tasti57'},
+   b('annulla57','↩ Annulla',()=>{if(PIANO57.storia.length){PIANO57.punti=PIANO57.storia.pop();fine57=0;PIANO57.salvato=false;ricorda57();map.closePopup();disegna57()}}),
+   b('anello57','🔁 Torna al via',()=>{const P=PIANO57.punti,a=P[0];if(distM([a.lat,a.lon],[P[P.length-1].lat,P[P.length-1].lon])<15){toast('Il percorso è già chiuso');return}cambia57(P.concat({lat:a.lat,lon:a.lon,retta:!!(PIANO57.retta||PIANO57.mano)}))}),
    b('inverti57','⇄ Inverti',invertiPiano57),
-   b('modo57','',()=>{PIANO57.retta=!PIANO57.retta;disegna57()}),
+   b('gomma57','',()=>{PIANO57.gomma=!PIANO57.gomma;map.closePopup();disegna57();if(PIANO57.gomma)toast('Gomma: passa il dito sul pezzo da cancellare. Con due dita sposti la mappa')}),
    b('ricalcola57','↻ Ricalcola',()=>{for(const [k,t] of TRATTI57)if(t.fallito||t.riserva||t.quote===false)TRATTI57.delete(k);disegna57()}),
    b('salva57','💾 Salva',salvaPiano57),
    b('esci57','✕ Esci',()=>{chiudiPiano57();if(!PIANO57.salvato&&PIANO57.punti.length)toast('Il percorso resta in bozza: lo ritrovi in «Pianifica a punti»')}),
    b('svuota57','🗑 Ricomincia',()=>{if(PIANO57.punti.length&&confirm('Tolgo tutti i punti?'))cambia57([])}),
    b('via57','',()=>{PIANO57.via=PIANO57.via==='corta'?'sentieri':'corta';try{localStorage.setItem('lollotrek-via58',PIANO57.via)}catch(e){}PIANO57.salvato=false;ricorda57();disegna57();toast(PIANO57.via==='corta'?'Cerco la via più corta, anche su strade':'Preferisco i sentieri, anche se allunga')})),
   el29('small',{style:'display:block;margin-top:6px;color:#999',textContent:'Percorsi: BRouter · © OpenStreetMap'})));
+ for(const id of ['annulla57','anello57','inverti57','gomma57','via57','salva57','esci57','svuota57','ricalcola57'])$('tasti57').append($(id));
  // le altre funzioni non devono reagire al tocco mentre si pianifica
  let popupAperto=false;map.on('preclick',()=>{popupAperto=!!(map._popup&&map.hasLayer(map._popup))});
- map.on('click',e=>{if(PIANO57.on&&tool==='hand'&&!popupAperto)aggiungi57(e.latlng)});
+ map.on('click',e=>{if(PIANO57.on&&tool==='hand'&&!popupAperto&&!PIANO57.gomma&&Date.now()-fine57>500)aggiungi57(e.latlng,undefined,PIANO57.mano)});
  // voce nel foglio «Pianifica e modifica»
  const _pianifica=pianifica46;pianifica46=function(){if(PIANO57.on)chiudiPiano57();_pianifica();
   const bozza=!PIANO57.salvato&&PIANO57.punti.length;
@@ -4149,6 +4244,9 @@ if(AND62&&AND62.gnssAvvia){
  // a destra: foto, SOS, bussola, posizione e zoom; i livelli passano al tasto «Carta» in alto
  const sos=el29('button',{type:'button',id:'sos64',textContent:'SOS',title:'Emergenza: la mia posizione',onclick:()=>$('entra53').click()});
  $('compassBtn').before(sos);
+ // la bussola sta in alto a sinistra, sotto «Carta»: si vede anche mentre si pianifica
+ document.body.append($('compassBtn'));
+ $('compassBtn').querySelector('svg').outerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 16.4 12H7.6z" fill="#ff5252"/><path d="M12 22.5 7.6 12h8.8z" fill="#e8e8e8"/></svg>';
  document.body.append(el29('button',{type:'button',id:'carta64',textContent:'🗺️ Carta ▾',title:'Scegli la carta e che cosa vedere sopra',onclick:()=>$('livBtn45').click()}));
  $('livelli45').lastElementChild.before(el29('button',{type:'button',className:'btn',id:'punti64',textContent:'📍 Punti sulla mappa: acqua, rifugi, cime, parcheggi',style:'width:100%;min-height:48px;margin:8px 0',onclick:()=>{$('livelli45').classList.remove('on');apriPdi56()}}));
 
@@ -4180,13 +4278,15 @@ if(AND62&&AND62.gnssAvvia){
  #mapControls #sos64{background:#d32f2f;font-size:12px;font-weight:800}
  html body #mapControls #livBtn45{display:none}
  #carta64{position:fixed;left:8px;top:50px;z-index:1002;height:40px;padding:0 12px;border-radius:20px;border:1px solid rgba(255,255,255,.16);background:rgba(18,22,20,.95);color:#fff;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.3)}
- html body #tools{top:98px}
+ html body #tools{top:152px}
+ #compassBtn{position:fixed;left:8px;top:98px;z-index:1002;width:46px;height:46px;padding:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(18,22,20,.95);color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+ #compassBtn svg{width:25px;height:25px}#compassBtn small{display:block;font-size:9px;font-weight:800;line-height:1}
  html body #toast{bottom:122px}
  html body #hudActions{bottom:17px}
  html body .leaflet-bottom .leaflet-control-attribution{margin-bottom:0}
  html body .leaflet-bottom .leaflet-control-scale{margin-bottom:112px}
  @media (max-width:640px),(max-height:500px){html body #hudStats,html body #hudCoords{bottom:80px}html body #recordBar20{bottom:80px}body.recording20 #mapControls,body.paused20 #mapControls{bottom:176px}html body #panel{bottom:80px}html body #mapControls{bottom:116px}body.recording20 #hudStats,body.paused20 #hudStats{bottom:80px}}
- @media (max-height:500px){html body #tools{top:54px}#carta64{left:102px;top:8px}html body #recordBar20{left:102px}}
+ @media (max-height:500px){html body #tools{top:56px}#compassBtn{left:8px;top:6px}#carta64{left:102px;top:8px}html body #recordBar20{left:102px}}
  #tab-menu .gruppo64{margin:8px 0;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:0 6px}
  #tab-menu .gruppo64 summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 8px;font-weight:800;cursor:pointer;text-transform:uppercase;font-size:13px}
  #tab-menu .gruppo64 summary i{font-style:normal;opacity:.7}
@@ -4222,7 +4322,7 @@ function scheda65(ll){
 }
 map.on('contextmenu',e=>{if(tool==='hand'&&!PIANO57.on)scheda65(e.latlng)});
 
-// --- 0.2.1: volantino e mappa dell'escursione, con scelta della carta e anteprima ---
+// --- 0.2.2: volantino e mappa dell'escursione, con scelta della carta e anteprima ---
 const DATI66='lollotrek-volantino';
 const IGM66=anno=>(z,x,y)=>{const O=20037508.342789244,l=2*O/2**z,x0=-O+x*l,y1=O-y*l;return STOR60_URL+'?'+new URLSearchParams({SERVICE:'WMS',REQUEST:'GetMap',VERSION:'1.1.1',LAYERS:'pvto_igm25_'+anno,STYLES:'',FORMAT:'image/png',WIDTH:256,HEIGHT:256,SRS:'EPSG:3857',BBOX:[x0,y1-l,x0+l,y1].map(n=>n.toFixed(2)).join(',')})};
 const XYZ66=u=>(z,x,y)=>u.replace('{z}',z).replace('{x}',x).replace('{y}',y);
@@ -4485,6 +4585,686 @@ async function pdf66(tela,a4){
   const testi=[...b.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.trim());
   if(testi.length>=3){testi[0].textContent='📰';testi[1].textContent='Volantino e mappa';testi[2].textContent='Per stampare o mandare su WhatsApp'}else b.textContent='📰 Volantino e mappa';
   b.onclick=()=>window.apriVolantino66();primaVoce.after(b)}
+})();
+
+// --- 0.2.5: modello magnetico mondiale WMM2025 (NOAA), calcolo di geomagnetism ---
+// geomagnetism © 2015-2024 Natural Atlas, Inc. — Apache License 2.0, testo in LICENZA-geomagnetism.txt
+// https://github.com/naturalatlas/geomagnetism — sorgenti invariati, solo riuniti qui senza «require» di Node.
+const WMM66=(function(){const F={
+'model.js':function(module,require){
+var GeodeticCoord = require('./coords/geodetic.js');
+var MagneticElements = require('./magnetic_elements.js');
+var MagneticVector = require('./magnetic_vector.js');
+
+module.exports = Model;
+
+function Model(options){
+	this.epoch = options.epoch;
+	this.start_date = new Date(options.start_date);
+	this.end_date = new Date(options.end_date);
+	this.name = options.name || "";
+	this.main_field_coeff_g = options.main_field_coeff_g || [0];
+	this.main_field_coeff_h = options.main_field_coeff_h || [0];
+	this.secular_var_coeff_g = options.secular_var_coeff_g || [0];
+	this.secular_var_coeff_h = options.secular_var_coeff_h || [0];
+	this.n_max = options.n_max || 0;
+	this.n_max_sec_var = options.n_max_sec_var || 0;
+	this.num_terms = this.n_max*(this.n_max+1)/2 + this.n_max;
+}
+
+Model.prototype.getTimedModel = function(date, allowOutOfBoundsModel = false){
+	var year_int = date.getUTCFullYear();
+	var fractional_year = (date.valueOf() - Date.UTC(year_int)) / (1000*3600*24*365);
+	var year = year_int + fractional_year;
+	var dyear = year - this.epoch;
+
+	if(date < this.start_date || date > this.end_date){
+		if(allowOutOfBoundsModel) {
+			console.error("Model is only valid from "+this.start_date.toDateString()+" to "+this.end_date.toDateString());
+		} else {
+			throw new Error("Model is only valid from "+this.start_date.toDateString()+" to "+this.end_date.toDateString());
+		}
+	}
+
+	var model = new Model({
+		epoch: this.epoch,
+		n_max: this.n_max,
+		n_max_sec_var: this.n_max_sec_var,
+		name: this.name,
+		start_date: this.start_date,
+		end_date: this.end_date,
+	});
+	var a = model.n_max_sec_var;
+	var b = a*(a + 1)/2 + a;
+	for(var n = 1; n <= this.n_max; n++){
+		for(var m = 0; m <= n; m++){
+			var i = n * (n + 1)/2 + m;
+			var hnm = this.main_field_coeff_h[i];
+			var gnm = this.main_field_coeff_g[i];
+			var dhnm = this.secular_var_coeff_h[i];
+			var dgnm = this.secular_var_coeff_g[i];
+			if(i <= b){
+				model.main_field_coeff_h[i] = hnm + dyear*dhnm;
+				model.main_field_coeff_g[i] = gnm + dyear*dgnm;
+				model.secular_var_coeff_h[i] = dhnm;
+				model.secular_var_coeff_g[i] = dgnm;
+			} else {
+				model.main_field_coeff_h[i] = hnm;
+				model.main_field_coeff_g[i] = gnm;
+			}
+		}
+	}
+	return model;
+};
+
+Model.prototype.getSummation = function(legendre, sph_variables, coord_spherical){
+	var bx = 0;
+	var by = 0;
+	var bz = 0;
+	var n, m, i, k;
+	var relative_radius_power = sph_variables.relative_radius_power;
+	var cos_mlambda = sph_variables.cos_mlambda;
+	var sin_mlambda = sph_variables.sin_mlambda;
+	var g = this.main_field_coeff_g;
+	var h = this.main_field_coeff_h;
+
+	for(n = 1; n <= this.n_max; n++){
+		for(m = 0; m <= n; m++){
+			i = n*(n+1)/2 + m;
+			bz -= relative_radius_power[n] *
+				(g[i]*cos_mlambda[m] + h[i]*sin_mlambda[m]) *
+				(n+1) * legendre.pcup[i];
+			by += relative_radius_power[n] *
+				(g[i]*sin_mlambda[m] - h[i]*cos_mlambda[m]) *
+				(m) * legendre.pcup[i];
+			bx -= relative_radius_power[n] *
+				(g[i]*cos_mlambda[m] + h[i]*sin_mlambda[m]) *
+				legendre.dpcup[i];
+		}
+	}
+	var cos_phi = Math.cos(Math.PI/180 * coord_spherical.phig);
+	if(Math.abs(cos_phi) > 1e-10){
+		by = by / cos_phi;
+	} else {
+		//special calculation around poles
+		by = 0;
+		var schmidt_quasi_norm1 = 1.0, schmidt_quasi_norm2, schmidt_quasi_norm3;
+		var pcup_s = [1];
+		var sin_phi = Math.sin(Math.PI/180 * coord_spherical.phig);
+
+		for(n = 1; n <= this.n_max; n++){
+			i = n*(n+1)/2 + 1;
+			schmidt_quasi_norm2 = schmidt_quasi_norm1 * (2*n-1) / n;
+			schmidt_quasi_norm3 = schmidt_quasi_norm2 * Math.sqrt(2*n/(n+1));
+			schmidt_quasi_norm1 = schmidt_quasi_norm2;
+			if(n == 1){
+				pcup_s[n] = pcup_s[n-1];
+			} else {
+				k = ((n-1)*(n-1) - 1) / ((2*n-1)*(2*n-3));
+				pcup_s[n] = sin_phi * pcup_s[n-1] - k*pcup_s[n-2];
+			}
+			by += relative_radius_power[n] *
+				(g[i]*sin_mlambda[1] - h[i]*cos_mlambda[1]) *
+				pcup_s[n] * schmidt_quasi_norm3;
+		}
+	}
+	return new MagneticVector({
+		bx: bx, by: by, bz: bz
+	});
+};
+
+Model.prototype.point = function(coords) {
+	// Extract altitude if provided, otherwise default to 0
+	var altitude = (coords.length > 2 && typeof coords[2] === 'number') ? coords[2] : 0;
+
+	var coord_geodetic = new GeodeticCoord({
+		lat: coords[0],
+		lon: coords[1],
+		height_above_ellipsoid: altitude
+	});
+	var coord_spherical = coord_geodetic.toSpherical();
+
+	var legendre = coord_spherical.getLegendreFunction(this.n_max);
+	var harmonic_variables = coord_spherical.getHarmonicVariables(coord_geodetic.ellipsoid, this.n_max);
+
+	var magnetic_vector_sph = this.getSummation(legendre, harmonic_variables, coord_spherical);
+	var magnetic_vector_geo = magnetic_vector_sph.rotate(coord_spherical, coord_geodetic);
+
+	return MagneticElements.fromGeoMagneticVector(magnetic_vector_geo);
+};
+},
+'ellipsoid.js':function(module,require){
+module.exports = Ellipsoid;
+
+function Ellipsoid(options) {
+    options = options || {
+        a: 6378.137,
+        b: 6356.7523142,
+        fla: 1 / 298.257223563,
+        re: 6371.2
+    };
+
+    this.a = options.a; // semi-major axis
+    this.b = options.b; // semi-minor axis
+    this.fla = options.fla; // flattening
+    this.re = options.re; // mean radius
+    this.eps = Math.sqrt(1-(this.b*this.b)/(this.a*this.a)); // first eccentricity
+    this.epssq = this.eps*this.eps; // first eccentricity squared
+}
+},
+'legendre.js':function(module,require){
+module.exports = LegendreFunction;
+
+function LegendreFunction(coord_spherical, n_max){
+	var sin_phi = Math.sin(Math.PI/180 * coord_spherical.phig);
+	var result;
+	if(n_max <= 16 || (1 - Math.abs(sin_phi)) < 1e-10){
+		result = PcupLow(sin_phi, n_max);
+	} else {
+		result = PcupHigh(sin_phi, n_max);
+	}
+	this.pcup = result.pcup;
+	this.dpcup = result.dpcup;
+}
+
+function PcupLow(x, n_max){
+	var k, z, n, m, i, i1, i2, num_terms;
+	var schmidt_quasi_norm = [1.0];
+	var pcup = [1.0];
+	var dpcup = [0.0];
+
+	z = Math.sqrt((1-x)*(1+x));
+	num_terms = (n_max+1) * (n_max+2) / 2;
+
+
+	for(n = 1; n <= n_max; n++) {
+		for(m = 0; m <= n; m++) {
+			i = n*(n+1)/2 + m;
+			if(n == m){
+				i1 = (n-1)*n/2 + m - 1;
+				pcup[i] = z*pcup[i1];
+				dpcup[i] = z*dpcup[i1] + x*pcup[i1];
+			} else if (n == 1 && m == 0) {
+				i1 = (n-1)*n/2 + m;
+				pcup[i] = x*pcup[i1];
+				dpcup[i] = x*dpcup[i1] - z*pcup[i1];
+			} else if (n > 1 && n != m) {
+				i1 = (n-2)*(n-1)/2 + m;
+				i2 = (n-1)*n/2 + m;
+				if(m > n - 2){
+					pcup[i] = x*pcup[i2];
+					dpcup[i] = x*dpcup[i2] - z*pcup[i2];
+				} else {
+					k = ((n-1)*(n-1) - m*m) / ((2*n-1)*(2*n-3));
+					pcup[i] = x*pcup[i2] - k*pcup[i1];
+					dpcup[i] = x*dpcup[i2] - z*pcup[i2] - k*dpcup[i1];
+				}
+			}
+		}
+	}
+	
+	for(n = 1; n <= n_max; n++) {
+		i = n*(n+1)/2;
+		i1 = (n-1)*n/2;
+		schmidt_quasi_norm[i] = schmidt_quasi_norm[i1] * (2*n-1) / n;
+		for(m = 1; m <= n; m++){
+			i = n*(n+1)/2 + m;
+			i1 = n*(n+1)/2 + m - 1;
+			schmidt_quasi_norm[i] = schmidt_quasi_norm[i1] * Math.sqrt(((n - m + 1) * (m == 1 ? 2 : 1)) / (n + m));
+		}	
+	}
+
+	for(n = 1; n <= n_max; n++) {
+		for(m = 0; m <= n; m++) {
+			i = n*(n+1)/2+m;
+			pcup[i] *= schmidt_quasi_norm[i];
+			dpcup[i] *= -schmidt_quasi_norm[i];
+		}
+	}
+
+	return {
+		pcup: pcup,
+		dpcup: dpcup
+	};
+}
+
+function PcupHigh(x, n_max){
+	if(Math.abs(x) == 1.0){
+		throw new Error("Error in PcupHigh: derivative cannot be calculated at poles");
+	}
+
+	var n, m, k;
+	var num_terms = (n_max + 1) * (n_max + 2)/2;
+	var f1 = [];
+	var f2 = [];
+	var pre_sqr = [];
+	var scalef = 1.0e-280;
+
+	for(n = 0; n <= 2*n_max + 1; ++n){
+		pre_sqr[n] = Math.sqrt(n);
+	}
+
+	k = 2;
+	for(n = 0; n <= n_max; n++){
+		k++;
+		f1[k] = (2*n - 1) / n;
+		f2[k] = (n - 1) / n;
+		for(m = 1; m <= n - 2; m++){
+			k++;
+			f1[k] = (2*n - 1) / pre_sqr[n+m] / pre_sqr[n-m];
+			f2[k] = pre_sqr[n-m-1] * pre_sqr[n+m-1] / pre_sqr[n+m] / pre_sqr[n-m];
+		}
+		k += 2;
+	}
+
+	var z = Math.sqrt((1-x)*(1+x));
+	var plm;
+	var pm1 = x;
+	var pm2 = 1;
+	var pcup = [1.0, pm1];
+	var dpcup = [0.0, z];
+	if(n_max == 0){
+		throw new Error("Error in PcupHigh: n_max must be greater than 0");
+	}
+	
+	k = 1;
+	for(n = 2; n <= n_max; n++)
+	{
+		k = k + n;
+		plm = f1[k] * x * pm1 - f2[k] * pm2;
+		pcup[k] = plm;
+		dpcup[k] = n * (pm1 - x * plm) / z;
+		pm2 = pm1;
+		pm1 = plm;
+	}
+
+	var pmm = pre_sqr[2] * scalef;
+	var rescalem = 1/scalef;
+	var kstart = 0;
+
+	for(var m = 1; m <= n_max - 1; ++m){
+		rescalem *= z;
+
+		//calculate pcup(m,m)
+		kstart = kstart + m + 1;
+		pmm = pmm * pre_sqr[2*m+1] / pre_sqr[2*m];
+		pcup[kstart] = pmm * rescalem / pre_sqr[2*m+1];
+		dpcup[kstart] = -( m*x*pcup[kstart] /z );
+		pm2 = pmm / pre_sqr[2*m + 1];
+
+		//calculate pcup(m+1,m)
+		k = kstart + m + 1;
+		pm1 = x * pre_sqr[2*m+1] * pm2;
+		pcup[k] = pm1*rescalem;
+		dpcup[k] = (pm2*rescalem *pre_sqr[2*m+1] - x*(m+1)*pcup[k]) / z;
+
+		//calculate pcup(n,m)
+		for(n = m + 2; n <= n_max; ++n){
+			k = k + n;
+			plm = x*f1[k]*pm1 - f2[k]*pm2;
+			pcup[k] = plm*rescalem;
+			dpcup[k] = (pre_sqr[n+m]*pre_sqr[n-m]*pm1*rescalem - n*x*pcup[k]) / z;
+			pm2 = pm1;
+			pm1 = plm;
+		}
+	}
+
+	//calculate pcup(n_max,n_max)
+	rescalem = rescalem*z;
+	kstart = kstart + m + 1;
+	pmm = pmm / pre_sqr[2*n_max];
+	pcup[kstart] = pmm * rescalem;
+	dpcup[kstart] = -n_max * x * pcup[kstart] / z;
+
+	return {
+		pcup: pcup,
+		dpcup: dpcup
+	};
+}
+},
+'magnetic_elements.js':function(module,require){
+module.exports = MagneticElements;
+
+function MagneticElements(options){
+	this.x = options.x;
+	this.y = options.y;
+	this.z = options.z;
+	this.h = options.h;
+	this.f = options.f;
+	this.incl = options.incl;
+	this.decl = options.decl;
+	this.gv = options.gv;
+	this.xdot = options.xdot;
+	this.ydot = options.ydot;
+	this.zdot = options.zdot;
+	this.hdot = options.hdot;
+	this.fdot = options.fdot;
+	this.incldot = options.incldot;
+	this.decldot = options.decldot;
+	this.gvdot = options.gvdot;
+}
+
+MagneticElements.prototype.clone = function(){
+	return new MagneticElements(this);
+};
+
+MagneticElements.prototype.scale = function(factor){
+	return new MagneticElements({
+		x : this.x * factor,
+		y : this.y * factor,
+		z : this.z * factor,
+		h : this.h * factor,
+		f : this.f * factor,
+		incl : this.incl * factor,
+		decl : this.decl * factor,
+		gv : this.gv * factor,
+		xdot : this.xdot * factor,
+		ydot : this.ydot * factor,
+		zdot : this.zdot * factor,
+		hdot : this.hdot * factor,
+		fdot : this.fdot * factor,
+		incldot : this.incldot * factor,
+		decldot : this.decldot * factor,
+		gvdot : this.gvdot * factor
+	});
+};
+
+MagneticElements.prototype.subtract = function(subtrahend){
+	return new MagneticElements({
+		x : this.x - subtrahend.x,
+		y : this.y - subtrahend.y,
+		z : this.z - subtrahend.z,
+		h : this.h - subtrahend.h,
+		f : this.f - subtrahend.f,
+		incl : this.incl - subtrahend.incl,
+		decl : this.decl - subtrahend.decl,
+		gv : this.gv - subtrahend.gv,
+		xdot : this.xdot - subtrahend.xdot,
+		ydot : this.ydot - subtrahend.ydot,
+		zdot : this.zdot - subtrahend.zdot,
+		hdot : this.hdot - subtrahend.hdot,
+		fdot : this.fdot - subtrahend.fdot,
+		incldot : this.incldot - subtrahend.incldot,
+		decldot : this.decldot - subtrahend.decldot,
+		gvdot : this.gvdot - subtrahend.gvdot
+	});
+};
+
+MagneticElements.fromGeoMagneticVector = function(magnetic_vector){
+	var bx = magnetic_vector.bx;
+	var by = magnetic_vector.by;
+	var bz = magnetic_vector.bz;
+	var h = Math.sqrt(bx*bx + by*by);
+	return new MagneticElements({
+		x: bx,
+		y: by,
+		z: bz,
+		h: h,
+		f: Math.sqrt(h*h + bz*bz),
+		decl: 180/Math.PI * Math.atan2(by, bx),
+		incl: 180/Math.PI * Math.atan2(bz, h)
+	});
+};
+
+MagneticElements.fromSecularVariationVector = function(magnetic_variation){
+	var bx = magnetic_variation.bx;
+	var by = magnetic_variation.by;
+	var bz = magnetic_variation.bz;
+	return new MagneticElements({
+		xdot: bx,
+		ydot: by,
+		zdot: bz,
+		hdot: (this.x*bx + this.y*by) / this.h,
+		fdot: (this.x*bx + this.y*by + this.z*bz) / this.f,
+		decldot: 180/Math.PI * (this.x*this.ydot - this.y*this.xdot) / (this.h*this.h),
+		incldot: 180/Math.PI * (this.h*this.zdot - this.z*this.hdot) / (this.f*this.f),
+		gvdot: this.decldot
+	});
+};
+},
+'magnetic_vector.js':function(module,require){
+module.exports = MagneticVector;
+
+function MagneticVector(options){
+	this.bx = options.bx;
+	this.by = options.by;
+	this.bz = options.bz;
+}
+
+MagneticVector.prototype.rotate = function(coord_spherical, coord_geodetic) {
+	var psi = Math.PI/180 * (coord_spherical.phig - coord_geodetic.phi);
+	return new MagneticVector({
+		bz: this.bx*Math.sin(psi) + this.bz*Math.cos(psi),
+		bx: this.bx*Math.cos(psi) - this.bz*Math.sin(psi),
+		by: this.by
+	});
+};
+},
+'coords/geodetic.js':function(module,require){
+var SphericalCoord = require('./spherical.js');
+var Ellipsoid = require('../ellipsoid.js');
+
+module.exports = GeodeticCoord;
+
+function GeodeticCoord(options){
+	this.options = options;
+	this.lambda = options.lambda || options.lon; // longitude
+	this.phi = options.phi || options.lat; // geodetic latitude
+	this.height_above_ellipsoid = options.height_above_ellipsoid || 0;
+	this.ellipsoid = options.ellipsoid || new Ellipsoid();
+}
+
+GeodeticCoord.prototype.toSpherical = function() {
+	var ellipsoid = this.ellipsoid;
+	var coslat = Math.cos(this.phi*Math.PI/180);
+	var sinlat = Math.sin(this.phi*Math.PI/180);
+	var rc = ellipsoid.a / Math.sqrt(1 - ellipsoid.epssq * sinlat * sinlat);
+	var xp = (rc + this.height_above_ellipsoid) * coslat;
+	var zp = (rc * (1 - ellipsoid.epssq) + this.height_above_ellipsoid) * sinlat;
+	var r = Math.sqrt(xp*xp + zp*zp);
+	return new SphericalCoord({
+		r: r,
+		phig: 180/Math.PI*Math.asin(zp / r),
+		lambda: this.lambda
+	});
+};
+
+GeodeticCoord.prototype.clone = function(){
+	return new GeodeticCoord(this.options);
+};
+},
+'coords/spherical.js':function(module,require){
+var CartesianCoord = require('./cartesian.js');
+var LegendreFunction = require('../legendre.js');
+
+module.exports = SphericalCoord;
+
+function SphericalCoord(options){
+	this.lambda = options.lambda; // longitude
+	this.phig = options.phig; // geocentric latitude
+	this.r = options.r; // distance from center of ellipsoid
+}
+
+SphericalCoord.prototype.toCartesian = function(){
+	var radphi = this.phig * Math.PI/180;
+	var radlambda = this.lambda * Math.PI/180;
+	return new CartesianCoord({
+		x: this.r * cos(radphi) * cos(radlambda),
+		y: this.r * cos(radphi) * sin(radlambda),
+		z: this.r * sin(radphi)
+	});
+};
+
+SphericalCoord.prototype.toGeodetic = function(ellipsoid){
+	return this.toCartesian().toGeodetic(ellipsoid);
+};
+
+SphericalCoord.prototype.getHarmonicVariables = function(ellipsoid, n_max){
+	var m, n;
+	var cos_lambda = Math.cos(Math.PI/180 * this.lambda);
+	var sin_lambda = Math.sin(Math.PI/180 * this.lambda);
+
+	var cos_mlambda = [1.0, cos_lambda];
+	var sin_mlambda = [0.0, sin_lambda];
+	var relative_radius_power = [
+		(ellipsoid.re/this.r) * (ellipsoid.re/this.r)
+	];
+
+	for(n = 1; n <= n_max; n++){
+		relative_radius_power[n] = relative_radius_power[n-1] * (ellipsoid.re/this.r);
+	}
+	for(m = 2; m <= n_max; m++){
+		cos_mlambda[m] = cos_mlambda[m-1]*cos_lambda - sin_mlambda[m-1]*sin_lambda;
+		sin_mlambda[m] = cos_mlambda[m-1]*sin_lambda + sin_mlambda[m-1]*cos_lambda;
+	}
+
+	return {
+		relative_radius_power: relative_radius_power,
+		cos_mlambda: cos_mlambda,
+		sin_mlambda: sin_mlambda
+	};
+};
+
+SphericalCoord.prototype.getLegendreFunction = function(n_max) {
+	return new LegendreFunction(this, n_max);
+};
+},
+'coords/cartesian.js':function(module,require){
+var GeodeticCoord = require('./geodetic.js');
+
+module.exports = CartesianCoord;
+
+function CartesianCoord(options){
+	this.x = options.x;
+	this.y = options.y;
+	this.z = options.z; 
+}
+
+CartesianCoord.prototype.toGeodetic = function(ellipsoid){
+	var modified_b = this.z < 0 ? -ellipsoid.b : ellipsoid.b;
+	var x = this.x; 
+	var y = this.y;
+	var z = this.z;
+	var r = Math.sqr(x*x + y*y);
+	var e = (modified_b*z - (ellipsoid.a*ellipsoid.a - modified_b*modified_b)) / (ellipsoid.a*r);
+	var f = (modified_b*z + (ellipsoid.a*ellipsoid.a - modified_b*modified_b)) / (ellipsoid.a*r);
+	var p = (4/3) * (e*f+1);
+	var q = 2 * (e*e + f*f);
+	var d = p*p*p + q*q;
+	var v; 
+	if(d > 0) {
+		v = Math.pow(Math.sqrt(d) - q, 1/3) - Math.pow(Math.sqrt(d) + q, 1/3);		
+	} else {
+		v = 2 * Math.sqrt(-p) * Math.cos(Math.acos(q / (p * Math.sqrt(-p)) ) / 3);
+	}
+	if(v*v < Math.abs(p)) {
+		v = -(v*v*v + 2*q) / 3*p;
+	}
+	var g = (Math.sqrt(e*e + v) + e) / 2;
+	var t = Math.sqrt(g*g + (f - v*g)/(2*g - e)) - g;
+	var rlat = Math.atan( (ellipsoid.a*(1 - t*t)) / (2*modified_b*t) );
+	var zlong = Math.atan2(y, x);
+	if(zlong < 0) zlong += 2*Math.PI;
+	var height_above_ellipsoid = (r - ellipsoid.a*t) * Math.cos(rlat) + (z - modified_b) * Math.sin(rlat);
+	var lambda = zlong * Math.PI/180;
+	if(lambda > 180) lambda -= 360;
+
+	return new GeodeticCoord({
+		lambda: lambda,
+		phi: rlat * Math.PI/180,
+		height_above_ellipsoid: height_above_ellipsoid,
+		ellipsoid: ellipsoid
+	});
+};
+}
+},M={};
+ function carica(n){if(!M[n]){const m={exports:{}};M[n]=m;F[n](m,r=>{const p=n.split('/').slice(0,-1);for(const x of r.split('/')){if(x==='..')p.pop();else if(x!=='.')p.push(x)}return carica(p.join('/'))})}return M[n].exports}
+ const Modello=carica('model.js'),dati={"main_field_coeff_g":[0,-29351.8,-1410.8,-2556.6,2951.1,1649.3,1361,-2404.1,1243.8,453.6,895,799.5,55.7,-281.1,12.1,-233.2,368.9,187.2,-138.7,-142,20.9,64.4,63.8,76.9,-115.7,-40.9,14.9,-60.7,79.5,-77,-8.8,59.3,15.8,2.5,-11.1,14.2,23.2,10.8,-17.5,2,-21.7,16.9,15,-16.8,0.9,4.6,7.8,3,-0.2,-2.5,-13.1,2.4,8.6,-8.7,-12.9,-1.3,-6.4,0.2,2,-1,-0.6,-0.9,1.5,0.9,-2.7,-3.9,2.9,-1.5,-2.5,2.4,-0.6,-0.1,-0.6,-0.1,1.1,-1,-0.2,2.6,-2,-0.2,0.3,1.2,-1.3,0.6,0.6,0.5,-0.1,-0.4,-0.2,-1.3,-0.7],"main_field_coeff_h":[0,0,4545.4,0,-3133.6,-815.1,0,-56.6,237.5,-549.5,0,278.6,-133.9,212,-375.6,0,45.4,220.2,-122.9,43,106.1,0,-18.4,16.8,48.8,-59.8,10.9,72.7,0,-48.9,-14.4,-1,23.4,-7.4,-25.1,-2.3,0,7.1,-12.6,11.4,-9.7,12.7,0.7,-5.2,3.9,0,-24.8,12.2,8.3,-3.3,-5.2,7.2,-0.6,0.8,10,0,3.3,0,2.4,5.3,-9.1,0.4,-4.2,-3.8,0.9,-9.1,0,0,2.9,-0.6,0.2,0.5,-0.3,-1.2,-1.7,-2.9,-1.8,-2.3,0,-1.3,0.7,1,-1.4,0,0.6,-0.1,0.8,0.1,-1,0.1,0.2],"secular_var_coeff_g":[0,12,9.7,-11.6,-5.2,-8,-1.3,-4.2,0.4,-15.6,-1.6,-2.4,-6,5.6,-7,0.6,1.4,0,0.6,2.2,0.9,-0.2,-0.4,0.9,1.2,-0.9,0.3,0.9,0,-0.1,-0.1,0.5,-0.1,-0.8,-0.8,0.8,-0.1,0.2,0,0.5,-0.1,0.3,0.2,0,0.2,0,-0.1,0.1,0.3,-0.3,0,0.3,-0.1,0.1,-0.1,0.1,0,0.1,0.1,0,-0.3,0,-0.1,-0.1,0,0,0,0,0,0,0,-0.1,0,0,-0.1,-0.1,-0.1,-0.1,0,0,0,0,0,0,0.1,0,0,0,-0.1,0,-0.1],"secular_var_coeff_h":[0,0,-21.5,0,-27.7,-12.1,0,4,-0.3,-4.1,0,-1.1,4.1,1.6,-4.4,0,-0.5,2.2,0.4,1.7,1.9,0,0.3,-1.6,-0.4,0.9,0.7,0.9,0,0.6,0.5,-0.8,0,-1,0.6,-0.2,0,-0.2,0.5,-0.4,0.4,-0.5,-0.6,0.3,0.2,0,-0.3,0.3,-0.3,0.3,0.2,-0.1,-0.2,0.4,0.1,0,0,0,-0.2,0.1,-0.1,0.1,0,-0.1,0.2,0,0,0,0.1,0,0.1,0,0,0.1,0,0,0,0,0,0,0,-0.1,0.1,0,0,0,0,0,0,0,-0.1],"n_max":12,"n_max_sec_var":12,"epoch":2025,"name":"WMM-2025","start_date":"2024-11-13T03:00:00.000Z","end_date":"2029-11-13T03:00:00.000Z"};
+ // lancia un errore se la data è fuori dal periodo di validità del modello
+ return{nome:dati.name,fine:new Date(dati.end_date),calcola:(lat,lon,quotaKm,data)=>new Modello(dati).getTimedModel(data||new Date()).point([lat,lon,quotaKm||0])}})();
+
+// --- 0.2.5: la bussola a tutto schermo ---
+(function(){
+ const angolo=a=>(a%360+360)%360,scarto=(a,b)=>angolo(a-b+180)-180,gradi=a=>Math.round(angolo(a))%360+'°';
+ const punto=g=>['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'][Math.round(angolo(g)/22.5)%16];
+ const uno=n=>Math.abs(n).toFixed(1).replace('.',','),verso=n=>n<0?'Ovest':'Est';
+ const B={aperta:false,mag:null,vero:true,bloccato:null,pos:null,dalGps:false,campo:null,watch:null,storto:false,attesa:0};
+ try{B.vero=localStorage.getItem('lollotrek-nord66')!=='magnetico'}catch(e){}
+
+ // il quadrante: la rosa gira, il segno in alto resta fermo
+ let rosa='<circle r="96" fill="#101a15" stroke="#5d7468" stroke-width="2"/>';
+ for(let a=0;a<360;a+=10)rosa+='<line y1="-94" y2="'+(a%30?-88:-83)+'" transform="rotate('+a+')" stroke="#cfd8d3" stroke-width="'+(a%30?1:2)+'"/>';
+ for(let a=30;a<360;a+=30)if(a%90)rosa+='<text transform="rotate('+a+')" y="-69" text-anchor="middle" font-size="11" fill="#9fb2a8">'+a+'</text>';
+ [['N',0,'#ff5252'],['E',90,'#fff'],['S',180,'#fff'],['O',270,'#fff']].forEach(([t,a,c])=>{rosa+='<text transform="rotate('+a+')" y="-64" text-anchor="middle" font-size="20" font-weight="800" fill="'+c+'">'+t+'</text>'});
+ rosa+='<path d="M0-52 7 0H-7z" fill="#ff5252"/><path d="M0 52-7 0H7z" fill="#e8e8e8"/>';
+ const box=el29('div',{id:'bussola66',role:'dialog','aria-label':'Bussola'});
+ box.innerHTML='<div class="testa66"><h2>🧭 Bussola</h2><button type="button" id="chiudiB66">✕ Chiudi</button></div>'+
+  '<div class="scelta66" role="group" aria-label="Quale nord"><button type="button" id="nordVero66">Nord vero (carta)</button><button type="button" id="nordMag66">Nord magnetico</button></div>'+
+  '<svg id="quadrante66" viewBox="-104 -112 208 216" aria-hidden="true"><g id="rosa66">'+rosa+'</g><path d="M0-90-9-110H9z" fill="#ffb300"/><g id="segno66" style="display:none"><path d="M0-99-7-111H7z" fill="#42a5f5"/></g><circle r="4" fill="#ffb300"/></svg>'+
+  '<div id="azimut66">—</div><div id="sotto66"></div><div id="avviso66" role="status"></div>'+
+  '<div class="riga66"><button type="button" id="blocca66">📌 Blocca l’azimut</button><label>oppure scrivilo <input id="scrivi66" type="number" inputmode="numeric" min="0" max="360" placeholder="0-360"></label></div>'+
+  '<div id="traguardo66"></div>'+
+  '<div class="scheda66"><div id="decl66"></div><div id="incl66"></div><div id="regola66"></div><small id="dove66"></small></div>'+
+  '<details class="scheda66"><summary>Come usarla bene</summary><p>Tieni il telefono in piano, con la parte alta verso quello che vuoi misurare.</p><p>Se i numeri sembrano sbagliati, muovi il telefono a forma di 8 per qualche secondo.</p><p>Allontanati da auto, ferri, cavi elettrici e calamite (anche quelle delle custodie).</p><p>È un aiuto: in montagna porta anche una bussola vera.</p></details>'+
+  '<small class="fonte66">Declinazione e inclinazione: modello WMM2025 (NOAA), non conta i disturbi del terreno. Calcolo: geomagnetism © Natural Atlas, <a href="LICENZA-geomagnetism.txt" target="_blank" rel="noopener">licenza Apache 2.0</a>.</small>';
+ document.body.append(box);
+ document.head.append(el29('style',{textContent:
+  '#bussola66{display:none;position:fixed;inset:0;z-index:99985;background:#17261f;color:#fff;overflow-y:auto;padding:12px 14px 40px;box-sizing:border-box;font:14px/1.4 system-ui,sans-serif;text-align:center}#bussola66.on{display:block}#bussola66>*{max-width:480px;margin-left:auto;margin-right:auto}'+
+  '#bussola66 button{min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #5d7468;background:#24382e;color:#fff;font:700 14px system-ui;cursor:pointer}#bussola66 button.attiva{background:#e65100;border-color:#ffcc80}'+
+  '#bussola66 .testa66{display:flex;justify-content:space-between;align-items:center}#bussola66 h2{margin:0;font-size:20px}#bussola66 .scelta66{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}'+
+  '#quadrante66{display:block;width:min(76vw,46vh,340px);margin-top:10px}#azimut66{font-size:46px;font-weight:800;line-height:1.1}#sotto66{color:#b7c8be}#avviso66{color:#ffcc80;font-weight:700;margin-top:4px}'+
+  '#bussola66 .riga66{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:10px}#bussola66 input{width:86px;min-height:46px;border-radius:10px;border:1px solid #5d7468;background:#101a15;color:#fff;font-size:18px;text-align:center}'+
+  '#traguardo66{font-size:17px;font-weight:700;margin-top:8px}#bussola66 .scheda66{background:#101a15;border-radius:14px;padding:12px;margin-top:12px;text-align:left}#decl66,#incl66{font-size:17px;font-weight:700}#bussola66 .scheda66 small{display:block;color:#9fb2a8;margin-top:6px}#bussola66 summary{font-weight:700;min-height:32px}#bussola66 .fonte66{display:block;margin-top:12px;color:#8fa298}#bussola66 a{color:#9fd3ff}'}));
+
+ // posizione: il GPS; finché manca, il centro della mappa
+ function calcola(){const c=map.getCenter(),p=B.pos||{lat:c.lat,lon:((c.lng+180)%360+360)%360-180,quota:0};
+  try{const ora=new Date(),a=WMM66.calcola(p.lat,p.lon,p.quota/1000,ora),piu=new Date(ora.getTime()+365*864e5);
+   let anno=null;if(piu<=WMM66.fine)anno=scarto(WMM66.calcola(p.lat,p.lon,p.quota/1000,piu).decl,a.decl);
+   B.campo={decl:a.decl,incl:a.incl,anno,lat:p.lat,lon:p.lon}}catch(e){B.campo=null}}
+ function scriviCampo(){const k=B.campo;
+  if(!k){$('decl66').textContent='Declinazione non disponibile: il modello è scaduto, serve aggiornare l’app.';$('incl66').textContent=$('regola66').textContent=$('dove66').textContent='';return}
+  $('decl66').textContent='Declinazione: '+uno(k.decl)+'° '+verso(k.decl);
+  $('incl66').textContent='Inclinazione (depressione): '+uno(k.incl)+'° '+(k.incl<0?'verso l’alto':'verso il basso');
+  $('regola66').textContent='Con una bussola a mano: azimut preso sulla carta '+(k.decl<0?'+':'−')+' '+uno(k.decl)+'° = azimut da seguire.'+(k.anno===null?'':' Cambia di '+uno(k.anno)+'° all’anno verso '+verso(k.anno)+'.');
+  $('dove66').textContent=(B.dalGps?'Calcolata dove sei':'Calcolata al centro della mappa (aspetto il GPS)')+': '+k.lat.toFixed(3)+', '+k.lon.toFixed(3)}
+ function disegna(){if(!B.aperta)return;const dec=B.campo?B.campo.decl:0,vero=B.vero&&!!B.campo;
+  $('nordVero66').classList.toggle('attiva',vero);$('nordMag66').classList.toggle('attiva',!vero);$('nordVero66').disabled=!B.campo;
+  const h=B.mag===null?null:angolo(B.mag+(vero?dec:0));
+  $('rosa66').setAttribute('transform','rotate('+(h===null?0:-h)+')');
+  $('azimut66').textContent=h===null?'—':gradi(h)+' '+punto(h);
+  $('sotto66').textContent=h===null?'':'Dal nord '+(vero?'vero':'magnetico')+(B.campo?' · '+(vero?'magnetico '+gradi(B.mag):'vero '+gradi(B.mag+dec)):'');
+  $('avviso66').textContent=B.mag===null?(Date.now()-B.attesa>3000?'Il sensore bussola non risponde: questo apparecchio forse non ce l’ha. La declinazione qui sotto vale lo stesso.':'Aspetto il sensore…'):B.storto?'Tieni il telefono più in piano.':'';
+  $('blocca66').textContent=B.bloccato===null?'📌 Blocca l’azimut':'✕ Sblocca';
+  $('blocca66').disabled=B.bloccato===null&&h===null;
+  $('segno66').style.display=B.bloccato===null?'none':'';
+  let t='';if(B.bloccato!==null){
+   // l'azimut bloccato è tenuto sul nord magnetico, così non cambia passando da un nord all'altro
+   const az=angolo(B.bloccato+(vero?dec:0));t='Traguardo '+gradi(az)+' · inverso '+gradi(az+180);
+   if(h!==null){const s=scarto(az,h);t+=Math.abs(s)<3?' · ✓ sei in direzione':' · gira di '+Math.round(Math.abs(s))+'° a '+(s>0?'destra':'sinistra');$('segno66').setAttribute('transform','rotate('+s+')')}}
+  $('traguardo66').textContent=t}
+ function sensore(e){let a=null;
+  if(typeof e.webkitCompassHeading==='number')a=e.webkitCompassHeading;
+  else if(e.alpha!==null&&e.alpha!==undefined&&e.absolute!==false)a=360-e.alpha;
+  if(a===null)return;a=angolo(a+((screen.orientation&&screen.orientation.angle)||0));
+  // un po' di smorzamento, perché i numeri non ballino
+  B.mag=B.mag===null?a:angolo(B.mag+scarto(a,B.mag)*.3);
+  B.storto=Math.abs(e.beta||0)>40||Math.abs(e.gamma||0)>40;disegna()}
+ let orologio=0;
+ function chiudi(){B.aperta=false;box.classList.remove('on');clearInterval(orologio);removeEventListener('deviceorientationabsolute',sensore);removeEventListener('deviceorientation',sensore);if(B.watch!==null)navigator.geolocation.clearWatch(B.watch);B.watch=null}
+ function apri(){$('panel').classList.remove('open');map.closePopup();chiudi();Object.assign(B,{aperta:true,mag:null,pos:null,dalGps:false,storto:false,attesa:Date.now()});box.classList.add('on');box.scrollTop=0;
+  calcola();scriviCampo();disegna();
+  addEventListener('ondeviceorientationabsolute' in window?'deviceorientationabsolute':'deviceorientation',sensore);
+  if(navigator.geolocation)B.watch=navigator.geolocation.watchPosition(q=>{const c=q.coords;B.pos={lat:c.latitude,lon:c.longitude,quota:c.altitude||0};B.dalGps=true;calcola();scriviCampo();disegna()},()=>{},{enableHighAccuracy:false,maximumAge:60000});
+  orologio=setInterval(disegna,1000)}
+ function nord(v){B.vero=v;try{localStorage.setItem('lollotrek-nord66',v?'vero':'magnetico')}catch(e){}$('scrivi66').value='';disegna()}
+ $('chiudiB66').onclick=chiudi;$('nordVero66').onclick=()=>nord(true);$('nordMag66').onclick=()=>nord(false);
+ $('blocca66').onclick=()=>{B.bloccato=B.bloccato===null?B.mag:null;$('scrivi66').value='';disegna()};
+ // l'azimut scritto a mano è riferito al nord scelto in quel momento
+ $('scrivi66').oninput=()=>{const v=$('scrivi66').value,n=+v;B.bloccato=v===''||!(n>=0&&n<=360)?null:angolo(n-(B.vero&&B.campo?B.campo.decl:0));disegna()};
+ const prima=window.indietroAndroid;
+ window.indietroAndroid=Object.assign(()=>{if(B.aperta&&!$('sos53').classList.contains('on')){chiudi();return true}return prima?prima():false},prima);
+ const voce=el29('button',{type:'button',className:'voce46',id:'bussolaMenu66',onclick:apri},el29('span',{textContent:'🧭'}),el29('div',null,el29('b',{textContent:'Bussola'}),el29('small',{textContent:'Azimut, traguardo e declinazione magnetica'})));
+ ($('gr-uscita')||$('tab-menu').lastElementChild).before(voce);
 })();
 
 window.LolloBulk20={applyLibrary:applyBulkLibrary20,targets:bulkTargets20,updateCount:updateBulkCount20};

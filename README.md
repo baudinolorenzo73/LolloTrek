@@ -6,6 +6,29 @@ by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
 
+## Novità 0.2.5
+
+- **Menu → Bussola**: quadrante con l'azimut, scelta fra nord vero (carta) e magnetico, traguardo da bloccare o scrivere (con l'azimut inverso), declinazione e inclinazione magnetica del punto in cui sei. Funziona senza rete.
+- Il calcolo usa il modello mondiale WMM2025 (NOAA), valido fino a novembre 2029, con il codice di [geomagnetism](https://github.com/naturalatlas/geomagnetism) © Natural Atlas, licenza Apache 2.0 (LICENZA-geomagnetism.txt).
+
+## Novità 0.2.4
+
+- **Bussola in alto a sinistra**, sotto «Carta», con l'ago rosso che indica il nord. Si vede anche mentre pianifichi (lì il nord resta sempre in alto).
+
+## Novità 0.2.3
+
+- **Pianifica: tre modalità**, ognuna col suo pulsante: **Assistita** (segue vie e sentieri), **Lineare** (punti uniti in linea diritta), **A mano** (disegni col dito). Quella in uso è arancione. Restano visibili anche con il riquadro ridotto.
+- Le modalità si mescolano nello stesso percorso: ognuna vale per i pezzi che aggiungi mentre è accesa.
+- In «A mano» anche «Torna al via» torna in linea diritta.
+- Corretto: durante la pianificazione gli avvisi restavano nascosti dietro il riquadro; ora compaiono in alto.
+
+## Novità 0.2.2
+
+- **Pianifica: «prossimo tratto matita»**. Il pulsante gira fra «su vie», «matita» e «retta». Con la matita disegni il tratto col dito; con due dita sposti e ingrandisci la mappa; un tocco solo aggiunge un punto in linea diritta.
+- **Gomma** nella pianificazione: passa il dito e cancella quel pezzo. Il buco lo ridisegni con la matita, oppure lo richiudi toccandolo (o dal fumetto della tappa vicina). Se salvi con un buco, il percorso resta diviso in più parti.
+- Corretto: il tocco sulla linea del percorso per aggiungere una tappa non funzionava.
+- Durante la pianificazione sono nascoste le scritte in basso (misure della traccia, strumento, coordinate), che si sovrapponevano al riquadro.
+
 ## Novità 0.2.1
 
 - **Volantino e mappa** (Menu → Strumenti): volantino A4, immagine per WhatsApp e social, mappa per i partecipanti. Scelta della carta con le miniature, anteprima, poi immagine, PDF o Condividi. Serve la rete per le carte.

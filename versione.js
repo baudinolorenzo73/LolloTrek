@@ -1,3 +1,3 @@
-window.LOLLO_GPX_VERSIONE='0.2.1';
-window.LOLLO_GPX_ETICHETTA='0.2.1';
-const VERSIONE='0.2.1';
+window.LOLLO_GPX_VERSIONE='0.2.5';
+window.LOLLO_GPX_ETICHETTA='0.2.5';
+const VERSIONE='0.2.5';

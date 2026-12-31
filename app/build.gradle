@@ -10,7 +10,7 @@ def cartellaWeb = layout.buildDirectory.dir('generated/sito').get().asFile
 tasks.register('preparaSito', Sync) {
     into new File(cartellaWeb, 'www')
     from(files(['index.html', 'manifest.webmanifest', 'versione.js', 'versione.json',
-                'icon-192.png', 'icon-512.png', 'maskable-512.png', 'logo-lollo.webp'].collect { new File(sito, it) }))
+                'icon-192.png', 'icon-512.png', 'maskable-512.png', 'logo-lollo.webp', 'LICENZA-geomagnetism.txt'].collect { new File(sito, it) }))
     from(fileTree(sito) { include 'sentieri-*.json' })
     from(new File(sito, 'vendor')) { into 'vendor' }
     doLast {
