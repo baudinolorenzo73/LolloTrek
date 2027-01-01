@@ -6,6 +6,17 @@ by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
 
+## Novità 0.2.7
+
+- **Menu → Catasto**: la mappa catastale sopra la carta (particelle, fabbricati, strade e acque), a sole linee (nere o rosse) o con i suoi colori, con trasparenza regolabile. Si vede da vicino e serve la rete.
+- Fonte: servizio di consultazione WMS dell'Agenzia delle Entrate, titolare dei dati, licenza CC BY 4.0. Province di Trento e Bolzano escluse.
+- La carta OpenTopoMap non diventa più grigia quando ti avvicini molto.
+
+## Novità 0.2.6
+
+- **Menu → Confini comunali**: scarichi il confine del comune al centro della mappa, o cercandolo per nome. Linea ben visibile o leggera, e se vuoi scurisce tutto quello che sta fuori. I comuni scaricati restano sul telefono. Dati © OpenStreetMap, indicativi.
+- La mappa con la tua direzione in alto e la freccia per tornare all'auto ora tengono conto della declinazione magnetica.
+
 ## Novità 0.2.5
 
 - **Menu → Bussola**: quadrante con l'azimut, scelta fra nord vero (carta) e magnetico, traguardo da bloccare o scrivere (con l'azimut inverso), declinazione e inclinazione magnetica del punto in cui sei. Funziona senza rete.
